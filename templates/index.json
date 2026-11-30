@@ -172,7 +172,7 @@
       "type": "featured-collection",
       "settings": {
         "collection": "libreria-online-1",
-        "products_to_show": 10,
+        "products_to_show": 18,
         "available_only": true,
         "show_author": true,
         "view_all_label": "Ver selección completa",
