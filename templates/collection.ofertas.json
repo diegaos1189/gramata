@@ -1,0 +1,28 @@
+{
+  "sections": {
+    "banner": {
+      "type": "main-collection-banner",
+      "settings": {
+        "show_collection_description": true,
+        "show_collection_image": false,
+        "color_scheme": "scheme-1"
+      }
+    },
+    "product-grid": {
+      "type": "main-collection-product-grid",
+      "settings": {
+        "products_per_page": 24,
+        "columns_desktop": 4,
+        "columns_mobile": "2",
+        "color_scheme": "scheme-1",
+        "image_ratio": "portrait",
+        "quick_add": "standard",
+        "enable_filtering": false,
+        "enable_sorting": false,
+        "padding_top": 24,
+        "padding_bottom": 36
+      }
+    }
+  },
+  "order": ["banner", "product-grid"]
+}

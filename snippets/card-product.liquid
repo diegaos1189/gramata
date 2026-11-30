@@ -165,6 +165,9 @@
               </a>
             </h3>
             <div class="card-information">
+              {%- if show_author and card_product.metafields.custom.autor_nombre.value != blank -%}
+                <div class="caption-large light">{{ card_product.metafields.custom.autor_nombre.value | escape }}</div>
+              {%- endif -%}
               {%- if show_vendor -%}
                 <span class="visually-hidden">{{ 'accessibility.vendor' | t }}</span>
                 <div class="caption-with-letter-spacing light">{{ card_product.vendor }}</div>

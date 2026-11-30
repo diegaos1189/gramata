@@ -54,9 +54,14 @@
 {%- endstyle -%}
 
 {%- liquid
+  assign featured_products = section.settings.collection.products
   assign products_to_display = section.settings.collection.all_products_count
+  if section.settings.available_only and section.settings.collection != blank
+    assign featured_products = featured_products | where: "available", true
+    assign products_to_display = featured_products.size
+  endif
 
-  if section.settings.collection.all_products_count > section.settings.products_to_show
+  if products_to_display > section.settings.products_to_show
     assign products_to_display = section.settings.products_to_show
     assign more_in_collection = true
   endif
@@ -143,10 +148,9 @@
       >
         {% assign skip_card_product_styles = false %}
 
-        {%- if section.settings.collection.products.size > 0 -%}
+        {%- if featured_products.size > 0 -%}
           {% assign lazy_load = false %}
-          {% paginate section.settings.collection.products by section.settings.products_to_show %}
-            {%- for product in section.settings.collection.products limit: section.settings.products_to_show -%}
+            {%- for product in featured_products limit: section.settings.products_to_show -%}
               {% if lazy_load == false and forloop.index > max_columns_to_show %}
                 {% assign lazy_load = true %}
               {% endif %}
@@ -165,6 +169,7 @@
                   lazy_load: lazy_load,
                   show_secondary_image: section.settings.show_secondary_image,
                   show_vendor: section.settings.show_vendor,
+                  show_author: section.settings.show_author,
                   show_rating: section.settings.show_rating,
                   skip_styles: skip_card_product_styles,
                   section_id: section.id,
@@ -174,8 +179,7 @@
               </li>
               {%- assign skip_card_product_styles = true -%}
             {%- endfor -%}
-          {% endpaginate %}
-        {%- else -%}
+        {%- elsif section.settings.collection == blank -%}
           {%- for i in (1..section.settings.columns_desktop) -%}
             <li
               class="grid__item{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
@@ -239,16 +243,22 @@
       {%- endif -%}
     </slider-component>
 
-    {%- if section.settings.show_view_all and more_in_collection -%}
-      <div class="center collection__view-all{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
-        <a
-          href="{{ section.settings.collection.url }}"
-          class="{% if section.settings.view_all_style == 'link' %}link underlined-link{% elsif section.settings.view_all_style == 'solid' %}button{% else %}button button--secondary{% endif %}"
-          aria-label="{{ 'sections.featured_collection.view_all_label' | t: collection_name: section.settings.collection.title | escape }}"
-        >
-          {{ 'sections.featured_collection.view_all' | t }}
-        </a>
-      </div>
+    {%- if section.settings.show_view_all and section.settings.collection != blank -%}
+      {%- if more_in_collection or section.settings.view_all_label != blank -%}
+        <div class="center collection__view-all{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
+          <a
+            href="{{ section.settings.collection.url }}"
+            class="{% if section.settings.view_all_style == 'link' %}link underlined-link{% elsif section.settings.view_all_style == 'solid' %}button{% else %}button button--secondary{% endif %}"
+            aria-label="{{ 'sections.featured_collection.view_all_label' | t: collection_name: section.settings.collection.title | escape }}"
+          >
+            {%- if section.settings.view_all_label != blank -%}
+              {{ section.settings.view_all_label | escape }}
+            {%- else -%}
+              {{ 'sections.featured_collection.view_all' | t }}
+            {%- endif -%}
+          </a>
+        </div>
+      {%- endif -%}
     {%- endif -%}
     {% if section.settings.image_shape == 'arch' %}
       {{ 'mask-arch.svg' | inline_asset_content }}
@@ -411,6 +421,23 @@
       "default": true,
       "label": "t:sections.featured-collection.settings.show_view_all.label",
       "info": "t:sections.featured-collection.settings.show_view_all.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "available_only",
+      "label": "Mostrar solo productos disponibles",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "Mostrar autor del libro",
+      "default": false
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "Texto del enlace a la colección"
     },
     {
       "type": "select",

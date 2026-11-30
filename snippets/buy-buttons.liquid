@@ -125,6 +125,15 @@
     {%- render 'restock-notify', product: product -%}
   {%- endunless -%}
 
+  {%- if show_pickup_availability and product.available and product.gift_card? == false -%}
+    <p class="caption-large">
+      {{ 'conversion.product.delivery' | t }}
+      {%- if shop.shipping_policy.body != blank %}
+        <a class="link underlined-link" href="{{ shop.shipping_policy.url }}">{{ 'conversion.product.shipping_policy' | t }}</a>
+      {%- endif -%}
+    </p>
+  {%- endif -%}
+
   {%- if show_pickup_availability -%}
     {{ 'component-pickup-availability.css' | asset_url | stylesheet_tag }}
 
