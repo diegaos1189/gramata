@@ -1,20 +1,23 @@
 {% doc %}
   Shows the merchandise subtotal, applied savings and the Colombian free shipping threshold.
+  @param {boolean} [shipping_only] - Render only the free shipping message.
 {% enddoc %}
 
 {%- unless cart.empty? -%}
-  <dl class="caption-large">
-    <div class="totals">
-      <dt>{{ 'conversion.cart.subtotal' | t }}</dt>
-      <dd>{{ cart.original_total_price | money_with_currency }}</dd>
-    </div>
-    {%- if cart.total_discount > 0 -%}
+  {%- unless shipping_only -%}
+    <dl class="caption-large">
       <div class="totals">
-        <dt>{{ 'conversion.cart.discount' | t }}</dt>
-        <dd>−{{ cart.total_discount | money_with_currency }}</dd>
+        <dt>{{ 'conversion.cart.subtotal' | t }}</dt>
+        <dd>{{ cart.original_total_price | money_with_currency }}</dd>
       </div>
-    {%- endif -%}
-  </dl>
+      {%- if cart.total_discount > 0 -%}
+        <div class="totals">
+          <dt>{{ 'conversion.cart.discount' | t }}</dt>
+          <dd>−{{ cart.total_discount | money_with_currency }}</dd>
+        </div>
+      {%- endif -%}
+    </dl>
+  {%- endunless -%}
   {%- if cart.requires_shipping and cart.currency.iso_code == 'COP' and localization.country.iso_code == 'CO' -%}
     {%- assign shipping_threshold = 9900000 -%}
     <p class="caption-large">

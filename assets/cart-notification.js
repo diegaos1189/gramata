@@ -66,6 +66,11 @@ class CartNotification extends HTMLElement {
   renderContents(parsedState) {
     this.cartItemKey = parsedState.key;
     this.getSectionsToRender().forEach((section) => {
+      if (section.id === 'cart-notification-delivery' && !parsedState.sections[section.id]) {
+        document.getElementById(section.id).replaceChildren();
+        return;
+      }
+
       document.getElementById(section.id).innerHTML = this.getSectionInnerHTML(
         parsedState.sections[section.id],
         section.selector
@@ -84,6 +89,9 @@ class CartNotification extends HTMLElement {
       },
       {
         id: 'cart-notification-button',
+      },
+      {
+        id: 'cart-notification-delivery',
       },
       {
         id: 'cart-icon-bubble',

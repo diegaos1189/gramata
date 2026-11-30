@@ -17,6 +17,7 @@
         "color_scheme": "scheme-1",
         "image_ratio": "portrait",
         "quick_add": "standard",
+        "show_rating": true,
         "enable_filtering": false,
         "enable_sorting": false,
         "padding_top": 24,

@@ -151,13 +151,19 @@
                     {%- endform -%}
                   </div>
                 {%- when 'inventory' -%}
+                  {%- assign inventory_variant = product.selected_or_first_available_variant -%}
                   <p
-                    class="product__inventory{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.inventory_management != 'shopify' %} visibility-hidden{% endif %}"
+                    class="product__inventory{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if inventory_variant.available and inventory_variant.inventory_management != 'shopify' %} hidden{% endif %}"
                     {{ block.shopify_attributes }}
                     id="Inventory-{{ section.id }}"
                     role="status"
                   >
-                    {%- if product.selected_or_first_available_variant.inventory_management == 'shopify' -%}
+                    {%- if inventory_variant.available == false -%}
+                      <span class="svg-wrapper" style="color: rgb(200, 200, 200)">
+                        {{- 'icon-inventory-status.svg' | inline_asset_content -}}
+                      </span>
+                      {{- 'products.product.inventory_out_of_stock' | t -}}
+                    {%- elsif inventory_variant.inventory_management == 'shopify' -%}
                       {%- if product.selected_or_first_available_variant.inventory_quantity > 0 -%}
                         {%- if product.selected_or_first_available_variant.inventory_quantity
                             <= block.settings.inventory_threshold

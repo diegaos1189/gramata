@@ -27,7 +27,18 @@
     data-section-id="{{ section.id }}"
     data-product-id="{{ product.id }}"
   >
-    {% if recommendations.performed and recommendations.products_count > 0 %}
+    {%- liquid
+      assign related_books = recommendations.products | where: 'available', true
+      if related_books == blank
+        for candidate_collection in product.collections
+          assign related_books = candidate_collection.products | where: 'available', true | reject: 'id', product.id
+          if related_books.size > 0
+            break
+          endif
+        endfor
+      endif
+    -%}
+    {% if related_books.size > 0 %}
       <h2 class="related-products__heading inline-richtext {{ section.settings.heading_size }}">
         {{ section.settings.heading }}
       </h2>
@@ -36,13 +47,14 @@
         role="list"
       >
         {% assign skip_card_product_styles = false %}
-        {% for recommendation in recommendations.products %}
+        {% for recommendation in related_books limit: section.settings.products_to_show %}
           <li class="grid__item">
             {% render 'card-product',
               card_product: recommendation,
               media_aspect_ratio: section.settings.image_ratio,
               image_shape: section.settings.image_shape,
               show_secondary_image: section.settings.show_secondary_image,
+              lazy_load: true,
               show_vendor: section.settings.show_vendor,
               show_rating: section.settings.show_rating,
               skip_styles: skip_card_product_styles,
