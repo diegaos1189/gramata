@@ -2,6 +2,23 @@
   text-align: center;
 }
 
+.featured-collection--premium .collection__title.title-wrapper {
+  margin-bottom: clamp(2rem, 2vw, 3.2rem);
+}
+
+.featured-collection--book-covers .product-grid {
+  --grid-mobile-horizontal-spacing: 1.2rem;
+  --grid-mobile-vertical-spacing: 2.8rem;
+  --grid-desktop-horizontal-spacing: clamp(1.6rem, 1.6vw, 2.4rem);
+  --grid-desktop-vertical-spacing: clamp(3.2rem, 4vw, 5.2rem);
+}
+
+@media screen and (min-width: 990px) {
+  .featured-collection--book-covers > slider-component.page-width-desktop {
+    max-width: 153rem;
+  }
+}
+
 .featured-collection__title--with-lines {
   display: grid;
   grid-template-columns: minmax(0, 1fr) fit-content(76%) minmax(0, 1fr);
@@ -17,8 +34,8 @@
 .featured-collection__title--with-lines::before,
 .featured-collection__title--with-lines::after {
   content: '';
-  width: min(100%, 14rem);
-  height: 1px;
+  width: min(100%, 16rem);
+  height: 2px;
   background: var(--featured-collection-accent, rgba(var(--color-foreground), 0.4));
 }
 
@@ -31,9 +48,13 @@
   border-radius: max(var(--border-radius), 0.4rem);
 }
 
+.featured-collection--book-covers .card__inner.ratio::before {
+  padding-bottom: calc(100% * 4 / 3);
+}
+
 .featured-collection--book-covers .card__media .media > img {
   object-fit: contain;
-  padding: clamp(0.6rem, 1.5vw, 1.8rem);
+  padding: 11%;
   filter: drop-shadow(0 0.35rem 0.45rem rgba(0, 0, 0, 0.15));
 }
 
@@ -46,6 +67,10 @@
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
+}
+
+.featured-collection--book-covers .card--standard.card--media > .card__content > .card__information {
+  padding: clamp(1.2rem, 1.7vw, 2.8rem) clamp(0.4rem, 0.7vw, 1rem) 0;
 }
 
 .featured-collection--premium .card--media > .card__content .card__heading {
