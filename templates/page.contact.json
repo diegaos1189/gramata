@@ -7,6 +7,15 @@
         "padding_bottom": 36
       }
     },
+    "store_details": {
+      "type": "custom-liquid",
+      "settings": {
+        "custom_liquid": "<div class=\"page-width page-width--narrow rte\"><h2>Sede Estadio, Medellín</h2><p>Calle 49B #75-33</p><p>Teléfono <a href=\"tel:+576045005855\">(604) 500 5855</a><br>Correo <a href=\"mailto:grammatatextos@gmail.com\">grammatatextos@gmail.com</a></p><p>Sábados de 10:00 a. m. a 4:00 p. m. Consulta por teléfono el horario entre semana y en festivos.</p></div>",
+        "color_scheme": "scheme-1",
+        "padding_top": 0,
+        "padding_bottom": 12
+      }
+    },
     "form": {
       "type": "contact-form",
       "settings": {
@@ -20,6 +29,7 @@
   },
   "order": [
     "main",
+    "store_details",
     "form"
   ]
 }

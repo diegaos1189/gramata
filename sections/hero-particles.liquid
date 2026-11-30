@@ -70,6 +70,7 @@
             data-overlay="{{ block.settings.overlay | divided_by: 100.0 }}"
           >
             {%- if block.settings.image != blank -%}
+              {%- assign slide_alt = block.settings.image_alt | default: block.settings.image.alt -%}
               <picture>
                 {%- if block.settings.image_mobile != blank -%}
                   <source
@@ -88,7 +89,7 @@
                       sizes: '(min-width: 1400px) 1400px, 100vw',
                       fetchpriority: 'high',
                       crossorigin: 'anonymous',
-                      alt: block.settings.image.alt
+                      alt: slide_alt
                   }}
                 {%- else -%}
                   {{
@@ -100,7 +101,7 @@
                       sizes: '(min-width: 1400px) 1400px, 100vw',
                       loading: 'lazy',
                       crossorigin: 'anonymous',
-                      alt: block.settings.image.alt
+                      alt: slide_alt
                   }}
                 {%- endif -%}
               </picture>
@@ -126,7 +127,8 @@
             {{ block.shopify_attributes }}
           >
             {%- if block.settings.link != blank and block.settings.button_label == blank -%}
-              <a class="hp__slide-link" href="{{ block.settings.link }}" aria-label="{{ block.settings.heading | strip_html | default: block.settings.image.alt | escape }}"></a>
+              {%- assign slide_alt = block.settings.image_alt | default: block.settings.image.alt -%}
+              <a class="hp__slide-link" href="{{ block.settings.link }}" aria-label="{{ block.settings.heading | strip_html | default: slide_alt | default: section.settings.accessibility_label | escape }}"></a>
             {%- endif -%}
             {%- if block.settings.eyebrow != blank -%}
               <p class="hp__eyebrow" style="--hp-d: 0">{{ block.settings.eyebrow }}</p>
@@ -254,6 +256,7 @@
       "limit": 6,
       "settings": [
         { "type": "image_picker", "id": "image", "label": "Imagen" },
+        { "type": "text", "id": "image_alt", "label": "Texto alternativo de la imagen" },
         { "type": "image_picker", "id": "image_mobile", "label": "Imagen móvil (opcional)" },
         { "type": "range", "id": "overlay", "label": "Oscurecer imagen", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 0 },
         { "type": "text", "id": "eyebrow", "label": "Texto superior" },
