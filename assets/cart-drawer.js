@@ -57,6 +57,7 @@ class CartDrawer extends HTMLElement {
 
   close() {
     this.classList.remove('active');
+    this.querySelector('[data-shipping-progress]')?.classList.remove('shipping-progress--animate', 'shipping-progress--celebrate');
     removeTrapFocus(this.activeElement);
     document.body.classList.remove('overflow-hidden');
   }
@@ -77,6 +78,7 @@ class CartDrawer extends HTMLElement {
   }
 
   renderContents(parsedState) {
+    const previousProgress = Number(this.querySelector('[data-shipping-progress]')?.dataset.shippingProgress ?? 0);
     this.querySelector('.drawer__inner').classList.contains('is-empty') &&
       this.querySelector('.drawer__inner').classList.remove('is-empty');
     this.productId = parsedState.id;
@@ -88,6 +90,15 @@ class CartDrawer extends HTMLElement {
       if (!sectionElement) return;
       sectionElement.innerHTML = this.getSectionInnerHTML(parsedState.sections[section.id], section.selector);
     });
+
+    const shippingProgress = this.querySelector('[data-shipping-progress]');
+    if (shippingProgress && previousProgress < Number(shippingProgress.dataset.shippingProgress)) {
+      shippingProgress.style.setProperty('--shipping-progress-before', `${previousProgress}%`);
+      shippingProgress.classList.add('shipping-progress--animate');
+      if (shippingProgress.classList.contains('shipping-progress--reached')) {
+        shippingProgress.classList.add('shipping-progress--celebrate');
+      }
+    }
 
     setTimeout(() => {
       this.querySelector('#CartDrawer-Overlay').addEventListener('click', this.close.bind(this));

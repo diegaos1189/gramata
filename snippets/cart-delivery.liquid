@@ -104,15 +104,15 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .cart-notification.active .shipping-progress--animate .shipping-progress__fill {
+    :is(.cart-notification, cart-drawer).active .shipping-progress--animate .shipping-progress__fill {
       animation: shipping-progress-fill 650ms ease-out both;
     }
 
-    .cart-notification.active .shipping-progress--celebrate {
+    :is(.cart-notification, cart-drawer).active .shipping-progress--celebrate {
       animation: shipping-progress-celebrate 550ms ease-out 480ms both;
     }
 
-    .cart-notification.active .shipping-progress--celebrate .shipping-progress__check {
+    :is(.cart-notification, cart-drawer).active .shipping-progress--celebrate .shipping-progress__check {
       animation: shipping-check-pop 450ms ease-out 480ms both;
     }
 
