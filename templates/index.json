@@ -369,14 +369,60 @@
     },
     "google_reviews": {
       "type": "google-reviews",
-      "blocks": {},
-      "block_order": [],
+      "blocks": {
+        "review_1": {
+          "type": "review",
+          "settings": {
+            "reviewer_name": "Laura Arango",
+            "review_rating": 5,
+            "review_text": "Es el lugar perfecto para distraerse con un libro y tomar algo delicioso",
+            "review_date": "Hace 3 semanas"
+          }
+        },
+        "review_2": {
+          "type": "review",
+          "settings": {
+            "reviewer_name": "Hector Andrés Silva Gómez",
+            "review_rating": 5,
+            "review_text": "Un lugar muy tranquilo, un excelente café o micheladas excelente para leer tranquilo.",
+            "review_date": "Hace 6 semanas"
+          }
+        },
+        "review_3": {
+          "type": "review",
+          "settings": {
+            "reviewer_name": "Andrea Marone",
+            "review_rating": 5,
+            "review_text": "Hermosa y completísima librería. Siempre busco buena curaduría de poesía, es muy difícil de encontrar.",
+            "review_date": "Hace 13 semanas"
+          }
+        },
+        "review_4": {
+          "type": "review",
+          "settings": {
+            "reviewer_name": "wd Méndez C",
+            "review_rating": 5,
+            "review_text": "Excelente lugar, para tomar un café, un jugo, comer algo, comprar un libro, Excelente para conversar, pasar la tarde, para conversar.",
+            "review_date": "Hace 19 semanas"
+          }
+        },
+        "review_5": {
+          "type": "review",
+          "settings": {
+            "reviewer_name": "Arbey Salazar Blandon",
+            "review_rating": 5,
+            "review_text": "Excelente lugar para comprar libros, tomarse un café y hablar con amigos. Wilson y los muchachos atienden muy bien.",
+            "review_date": "Hace 21 semanas"
+          }
+        }
+      },
+      "block_order": ["review_1", "review_2", "review_3", "review_4", "review_5"],
       "settings": {
         "heading": "Lo que dicen nuestros clientes en Google",
         "heading_size": "h2",
-        "overall_rating": 0,
-        "review_count": 0,
-        "google_url": "",
+        "overall_rating": 4.8,
+        "review_count": 643,
+        "google_url": "https://g.page/r/Ca0uBgPFQIR4EAE/review",
         "button_label": "Ver todas las reseñas en Google",
         "color_scheme": "scheme-1",
         "padding_top": 48,
