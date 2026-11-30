@@ -102,7 +102,11 @@ class CartDrawer extends HTMLElement {
 
     setTimeout(() => {
       this.querySelector('#CartDrawer-Overlay').addEventListener('click', this.close.bind(this));
-      this.open();
+      if (this.classList.contains('active')) {
+        trapFocus(this.querySelector('#CartDrawer'), this.querySelector('.drawer__close'));
+      } else {
+        this.open();
+      }
     });
   }
 
@@ -127,7 +131,7 @@ class CartDrawer extends HTMLElement {
   }
 
   setActiveElement(element) {
-    this.activeElement = element;
+    if (element && !this.contains(element)) this.activeElement = element;
   }
 }
 

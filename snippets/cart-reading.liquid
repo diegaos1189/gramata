@@ -1,0 +1,55 @@
+{% doc %}
+  Shows available books from a collection of the first book in the cart.
+{% enddoc %}
+
+{%- assign cart_product_ids = cart.items | map: 'product_id' -%}
+{%- assign first_book = cart.items.first.product -%}
+{%- for source_collection in first_book.collections -%}
+  {%- assign suggestions = source_collection.products | where: 'available', true -%}
+  {%- assign shown = 0 -%}
+  {%- capture rows -%}
+    {%- for book in suggestions -%}
+      {%- if cart_product_ids contains book.id or book.gift_card? -%}
+        {%- continue -%}
+      {%- endif -%}
+      {%- assign variant = book.selected_or_first_available_variant -%}
+      <li class="cart-reading__book">
+        <a class="cart-reading__details" href="{{ book.url }}">
+          {%- if book.featured_image -%}
+            {{ book.featured_image | image_url: width: 120 | image_tag: loading: 'lazy', widths: '60, 120', sizes: '5rem', alt: '' }}
+          {%- endif -%}
+          <div>
+            <span class="cart-reading__title">{{ book.title | escape }}</span>
+            <div class="cart-reading__price">
+              {%- render 'price', product: book -%}
+            </div>
+          </div>
+        </a>
+        {%- if book.has_only_default_variant and variant.quantity_rule.min == 1 and variant.quantity_rule.increment == 1 and variant.requires_selling_plan == false -%}
+          <product-form class="cart-reading__form">
+            <div class="product-form__error-message-wrapper" role="alert" hidden>
+              <span class="product-form__error-message"></span>
+            </div>
+            {%- assign form_id = 'CartReading-' | append: book.id -%}
+            {%- form 'product', book, id: form_id -%}
+              <input type="hidden" name="id" value="{{ variant.id }}">
+              <button type="submit" class="cart-reading__add" aria-label="{{ 'products.product.add_to_cart' | t }}: {{ book.title | escape }}">
+                <span class="svg-wrapper" aria-hidden="true">{{ 'icon-plus.svg' | inline_asset_content }}</span>
+                {%- render 'loading-spinner' -%}
+              </button>
+            {%- endform -%}
+          </product-form>
+        {%- endif -%}
+      </li>
+      {%- assign shown = shown | plus: 1 -%}
+      {%- if shown == 3 -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endcapture -%}
+  {%- if shown > 0 -%}
+    <section class="cart-reading" aria-labelledby="CartDrawer-Reading">
+      <h3 id="CartDrawer-Reading">{{ 'conversion.cart.complete_reading' | t }}</h3>
+      <ul class="list-unstyled" role="list">{{ rows }}</ul>
+    </section>
+    {%- break -%}
+  {%- endif -%}
+{%- endfor -%}

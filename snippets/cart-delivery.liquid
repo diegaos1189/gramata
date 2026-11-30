@@ -1,6 +1,7 @@
 {% doc %}
   Shows the merchandise subtotal, applied savings and the Colombian free shipping threshold.
   @param {boolean} [shipping_only] - Render only the free shipping message.
+  @param {boolean} [summary_only] - Render only the subtotal and discounts.
 {% enddoc %}
 
 {%- unless cart.empty? -%}
@@ -18,7 +19,7 @@
       {%- endif -%}
     </dl>
   {%- endunless -%}
-  {%- if cart.requires_shipping and cart.currency.iso_code == 'COP' and localization.country.iso_code == 'CO' -%}
+  {%- if summary_only != true and cart.requires_shipping and cart.currency.iso_code == 'COP' and localization.country.iso_code == 'CO' -%}
     {%- liquid
       assign shipping_goal = 9900001
       assign progress = cart.total_price | times: 100.0 | divided_by: shipping_goal | floor | at_most: 100
