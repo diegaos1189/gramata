@@ -64,6 +64,8 @@ class CartNotification extends HTMLElement {
   }
 
   renderContents(parsedState) {
+    const delivery = this.querySelector('#cart-notification-delivery');
+    const previousProgress = Number(delivery.querySelector('[data-shipping-progress]')?.dataset.shippingProgress ?? 0);
     this.cartItemKey = parsedState.key;
     this.getSectionsToRender().forEach((section) => {
       if (section.id === 'cart-notification-delivery' && !parsedState.sections[section.id]) {
@@ -76,6 +78,15 @@ class CartNotification extends HTMLElement {
         section.selector
       );
     });
+
+    const shippingProgress = delivery.querySelector('[data-shipping-progress]');
+    if (shippingProgress && previousProgress < Number(shippingProgress.dataset.shippingProgress)) {
+      shippingProgress.style.setProperty('--shipping-progress-before', `${previousProgress}%`);
+      shippingProgress.classList.add('shipping-progress--animate');
+      if (shippingProgress.classList.contains('shipping-progress--reached')) {
+        shippingProgress.classList.add('shipping-progress--celebrate');
+      }
+    }
 
     if (this.header) this.header.reveal();
     this.open();

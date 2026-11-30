@@ -35,7 +35,9 @@
         </button>
       </div>
       <div id="cart-notification-product" class="cart-notification-product"></div>
-      <div id="cart-notification-delivery"></div>
+      <div id="cart-notification-delivery">
+        {%- render 'cart-delivery', shipping_only: true -%}
+      </div>
       <div class="cart-notification__links">
         <a
           href="{{ routes.cart_url }}"

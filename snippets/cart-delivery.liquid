@@ -19,14 +19,117 @@
     </dl>
   {%- endunless -%}
   {%- if cart.requires_shipping and cart.currency.iso_code == 'COP' and localization.country.iso_code == 'CO' -%}
-    {%- assign shipping_threshold = 9900000 -%}
-    <p class="caption-large">
-      {%- if cart.total_price <= shipping_threshold -%}
-        {%- assign amount_remaining = shipping_threshold | plus: 1 | minus: cart.total_price | money_with_currency -%}
-        {{ 'conversion.cart.shipping_remaining' | t: amount: amount_remaining }}
-      {%- else -%}
-        {{ 'conversion.cart.shipping_threshold_met' | t }}
-      {%- endif -%}
-    </p>
+    {%- liquid
+      assign shipping_goal = 9900001
+      assign progress = cart.total_price | times: 100.0 | divided_by: shipping_goal | floor | at_most: 100
+      if cart.total_price >= shipping_goal
+        assign qualified = true
+      endif
+    -%}
+    <div class="shipping-progress{% if qualified %} shipping-progress--reached{% endif %}" data-shipping-progress="{{ progress }}">
+      <p class="shipping-progress__message">
+        {%- if qualified -%}
+          <span class="shipping-progress__check" aria-hidden="true">{{ 'icon-checkmark.svg' | inline_asset_content }}</span>
+          {{ 'conversion.cart.shipping_threshold_met' | t }}
+        {%- else -%}
+          {%- assign amount_remaining = shipping_goal | minus: cart.total_price | money_with_currency -%}
+          {{ 'conversion.cart.shipping_remaining' | t: amount: amount_remaining }}
+        {%- endif -%}
+      </p>
+      <div class="shipping-progress__track" aria-hidden="true">
+        <div class="shipping-progress__fill" style="--shipping-progress: {{ progress }}%;"></div>
+      </div>
+    </div>
   {%- endif -%}
 {%- endunless -%}
+
+{% stylesheet %}
+  .shipping-progress {
+    --shipping-ink: #692633;
+    --shipping-track: #e9d2d6;
+    --shipping-fill: #9a3d50;
+    margin: 1rem 0 1.4rem;
+    padding: 1.2rem 1.4rem;
+    border: 1px solid var(--shipping-track);
+    border-radius: 1rem;
+    background: #fff1f3;
+    color: var(--shipping-ink);
+    text-align: start;
+  }
+
+  .shipping-progress--reached {
+    --shipping-ink: #215838;
+    --shipping-track: #b8ddc5;
+    --shipping-fill: #2f7e50;
+    background: #ebf8ef;
+  }
+
+  .shipping-progress__message {
+    margin: 0 0 0.7rem;
+    font-size: 1.45rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+
+  .shipping-progress__check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    margin-inline-end: 0.45rem;
+    border-radius: 50%;
+    background: var(--shipping-fill);
+    color: #fff;
+    vertical-align: middle;
+  }
+
+  .shipping-progress__check svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .shipping-progress__track {
+    height: 0.7rem;
+    overflow: hidden;
+    border-radius: 1rem;
+    background: var(--shipping-track);
+  }
+
+  .shipping-progress__fill {
+    width: var(--shipping-progress);
+    height: 100%;
+    border-radius: inherit;
+    background: var(--shipping-fill);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .cart-notification.active .shipping-progress--animate .shipping-progress__fill {
+      animation: shipping-progress-fill 650ms ease-out both;
+    }
+
+    .cart-notification.active .shipping-progress--celebrate {
+      animation: shipping-progress-celebrate 550ms ease-out 480ms both;
+    }
+
+    .cart-notification.active .shipping-progress--celebrate .shipping-progress__check {
+      animation: shipping-check-pop 450ms ease-out 480ms both;
+    }
+
+    @keyframes shipping-progress-fill {
+      from { width: var(--shipping-progress-before); }
+      to { width: var(--shipping-progress); }
+    }
+
+    @keyframes shipping-progress-celebrate {
+      0%, 100% { box-shadow: 0 0 0 0 #2f7e5000; }
+      45% { box-shadow: 0 0 0 0.45rem #2f7e5045; }
+    }
+
+    @keyframes shipping-check-pop {
+      0%, 100% { transform: scale(1); }
+      45% { transform: scale(1.35) rotate(-12deg); }
+      75% { transform: scale(0.95); }
+    }
+  }
+{% endstylesheet %}
