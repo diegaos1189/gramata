@@ -1,0 +1,100 @@
+.google-reviews {
+  display: flex;
+  flex-direction: column;
+  gap: 2.4rem;
+}
+
+.google-reviews__header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.6rem;
+}
+
+.google-reviews__brand {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+}
+
+.google-reviews__logo svg {
+  width: 3.2rem;
+  height: 3.2rem;
+  display: block;
+}
+
+.google-reviews__heading {
+  margin: 0 0 0.4rem;
+}
+
+.google-reviews__score {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.google-reviews__score-number {
+  font-weight: 600;
+  font-size: 1.8rem;
+}
+
+.google-reviews .rating-star {
+  --letter-spacing: 0.7;
+  --font-size: 1.6;
+}
+
+.google-reviews__count {
+  color: rgba(var(--color-foreground), 0.7);
+  font-size: 1.4rem;
+}
+
+.google-reviews__cta {
+  white-space: nowrap;
+}
+
+.google-reviews__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(26rem, 1fr));
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.google-reviews__card {
+  border: 0.1rem solid rgba(var(--color-foreground), 0.1);
+  border-radius: 1rem;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+
+.google-reviews__text {
+  margin: 0;
+  flex-grow: 1;
+}
+
+.google-reviews__author {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.google-reviews__author-name {
+  font-weight: 600;
+}
+
+.google-reviews__author-date {
+  font-size: 1.3rem;
+  color: rgba(var(--color-foreground), 0.6);
+}
+
+@media screen and (max-width: 749px) {
+  .google-reviews__header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
