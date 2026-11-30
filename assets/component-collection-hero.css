@@ -1,98 +1,92 @@
-.collection-hero__inner {
-  display: flex;
-  flex-direction: column;
+.collection-hero {
+  --collection-ink: #441c25;
+  --collection-paper: #f6eeeb;
+  display: grid;
+  gap: clamp(1.8rem, 4vw, 5rem);
+  align-items: center;
+  padding: clamp(2.4rem, 5vw, 6rem);
+  border: 1px solid #e8d7d4;
+  border-radius: clamp(1.2rem, 2vw, 2.4rem);
+  background: radial-gradient(ellipse at 100% 0%, #edd9d2, transparent 57%), var(--collection-paper);
+  color: var(--collection-ink);
 }
 
-.collection-hero--with-image .collection-hero__inner {
-  margin-bottom: 0;
-  padding-bottom: 2rem;
-}
-
-@media screen and (min-width: 750px) {
-  .collection-hero.collection-hero--with-image {
-    padding: calc(4rem + var(--page-width-margin)) 0 calc(4rem + var(--page-width-margin));
-    overflow: hidden;
-  }
-
-  .collection-hero--with-image .collection-hero__inner {
-    padding-bottom: 0;
-  }
+.collection-hero--poetry {
+  --collection-ink: #442126;
+  --collection-paper: #f9efe6;
+  background: radial-gradient(ellipse at 90% 30%, #ecd0b8, transparent 62%), var(--collection-paper);
 }
 
 .collection-hero__text-wrapper {
-  flex-basis: 100%;
-}
-
-@media screen and (min-width: 750px) {
-  .collection-hero {
-    padding: 0;
-  }
-
-  .collection-hero__inner {
-    align-items: center;
-    flex-direction: row;
-    padding-bottom: 0;
-  }
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .collection-hero__title {
-  margin: 2.5rem 0;
+  margin: 0;
+  color: inherit;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-size: clamp(3.4rem, 6vw, 6.4rem);
+  line-height: 1.04;
 }
 
-.collection-hero__title + .collection-hero__description {
-  margin-top: 1.5rem;
-  margin-bottom: 1.5rem;
-  font-size: 1.6rem;
-  line-height: calc(1 + 0.5 / var(--font-body-scale));
+.collection-hero__description {
+  color: var(--collection-ink);
+  font-size: clamp(1.55rem, 1.7vw, 1.8rem);
+  line-height: 1.55;
+  max-width: 60ch;
+  margin: 1.3rem 0 0;
+}
+
+.collection-hero__description a {
+  color: inherit;
+}
+
+.collection-hero__link {
+  --color-button: 129, 49, 65;
+  --color-button-text: 255, 255, 255;
+  min-height: 4.4rem;
+  margin-top: 1.8rem;
+}
+
+.collection-hero__art {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  min-width: 0;
+}
+
+.collection-hero__art img {
+  display: block;
+  width: min(100%, 36rem);
+  height: auto;
+  max-height: 26rem;
+  object-fit: contain;
+  filter: drop-shadow(0 0.8rem 1rem #44212638);
+}
+
+.collection-hero__art--pair img {
+  width: min(40%, 15.5rem);
+  aspect-ratio: 2 / 3;
+}
+
+.collection-hero__art--pair img:first-child {
+  transform: rotate(-7deg);
+}
+
+.collection-hero__art--pair img:nth-child(2) {
+  transform: translateY(0.5rem) rotate(7deg);
 }
 
 @media screen and (min-width: 750px) {
-  .collection-hero__title + .collection-hero__description {
-    font-size: 1.8rem;
-    margin-top: 2rem;
-    margin-bottom: 2rem;
+  .collection-hero--with-image {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
   }
-
-  .collection-hero__description {
-    max-width: 66.67%;
-  }
-
-  .collection-hero--with-image .collection-hero__description {
-    max-width: 100%;
-  }
-}
-
-.collection-hero--with-image .collection-hero__title {
-  margin: 0;
-}
-
-.collection-hero--with-image .collection-hero__text-wrapper {
-  padding: 5rem 0 4rem;
-}
-
-.collection-hero__image-container {
-  border: var(--media-border-width) solid rgba(var(--color-foreground), var(--media-border-opacity));
-  border-radius: var(--media-radius);
-  box-shadow: var(--media-shadow-horizontal-offset) var(--media-shadow-vertical-offset) var(--media-shadow-blur-radius)
-    rgba(var(--color-shadow), var(--media-shadow-opacity));
 }
 
 @media screen and (max-width: 749px) {
-  .collection-hero__image-container {
-    height: 20rem;
-  }
-}
-
-@media screen and (min-width: 750px) {
-  .collection-hero--with-image .collection-hero__text-wrapper {
-    padding: 4rem 2rem 4rem 0;
-    flex-basis: 50%;
-  }
-
-  .collection-hero__image-container {
-    align-self: stretch;
-    flex: 1 0 50%;
-    margin-left: 3rem;
-    min-height: 20rem;
+  .collection-hero__art img {
+    max-height: 15rem;
   }
 }

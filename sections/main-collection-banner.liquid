@@ -1,49 +1,57 @@
-{% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
 {{ 'component-collection-hero.css' | asset_url | stylesheet_tag }}
-
-{%- style -%}
-  @media screen and (max-width: 749px) {
-    .collection-hero--with-image .collection-hero__inner {
-      padding-bottom: calc({{ settings.media_shadow_vertical_offset | at_least: 0 }}px + 2rem);
-    }
-  }
-{%- endstyle -%}
-
 {{ 'component-breadcrumbs.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign collection_topic = collection.title | handleize
+  assign description = collection.description | strip_html | replace: '&nbsp;', ' ' | strip
+  assign fallback = 'catalog'
+  case collection_topic
+    when 'poesia', 'literatura', 'filosofia', 'psicologia', 'religion', 'sociologia', 'mitologia', 'antropologia', 'medicina', 'politica'
+      assign fallback = collection_topic
+    when 'infantil', 'infantil-y-juvenil', 'libros-infantiles-y-juveniles'
+      assign fallback = 'infantil'
+  endcase
+  assign description_key = 'collection_intro.' | append: fallback
+  assign collection_art = nil
+  assign second_cover = nil
+  if section.settings.show_collection_image
+    assign collection_art = collection.image
+  endif
+  if collection_topic == 'poesia' and collection_art == blank
+    assign collection_art = all_products['libro-gramatica-del-asombro-carlos-palacio-9788490022269'].featured_image
+    assign second_cover = all_products['libro-dios-tambien-es-una-perra-9789585296855'].featured_image
+  endif
+-%}
+
 <div class="page-width">
   {%- render 'breadcrumbs', collection: collection -%}
-</div>
-<div class="collection-hero{% if section.settings.show_collection_image and collection.image %} collection-hero--with-image{% endif %} color-{{ section.settings.color_scheme }} gradient">
-  <div class="collection-hero__inner page-width {% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+  <div class="collection-hero color-{{ section.settings.color_scheme }}{% if collection_topic == 'poesia' %} collection-hero--poetry{% endif %}{% if collection_art != blank or second_cover != blank %} collection-hero--with-image{% endif %}">
     <div class="collection-hero__text-wrapper">
-      <h1 class="collection-hero__title">
-        <span class="visually-hidden">{{ 'sections.collection_template.title' | t }}: </span>
-        {{- collection.title | escape -}}
-      </h1>
-
+      <h1 class="collection-hero__title">{{ collection.title | escape }}</h1>
       {%- if section.settings.show_collection_description -%}
-        <div class="collection-hero__description rte">{{ collection.description }}</div>
+        <div class="collection-hero__description rte">
+          {%- if description != blank -%}
+            {{ collection.description }}
+          {%- else -%}
+            <p>{{ description_key | t }}</p>
+          {%- endif -%}
+        </div>
       {%- endif -%}
+      <a class="button collection-hero__link" href="#ProductGridContainer">{{ 'collection_intro.explore' | t }}</a>
     </div>
 
-    {%- if section.settings.show_collection_image and collection.image -%}
-      <div class="collection-hero__image-container media gradient">
-        <img
-          srcset="
-            {%- if collection.image.width >= 165 -%}{{ collection.image | image_url: width: 165 }} 165w,{%- endif -%}
-            {%- if collection.image.width >= 360 -%}{{ collection.image | image_url: width: 360 }} 360w,{%- endif -%}
-            {%- if collection.image.width >= 535 -%}{{ collection.image | image_url: width: 535 }} 535w,{%- endif -%}
-            {%- if collection.image.width >= 750 -%}{{ collection.image | image_url: width: 750 }} 750w,{%- endif -%}
-            {%- if collection.image.width >= 1070 -%}{{ collection.image | image_url: width: 1070 }} 1070w,{%- endif -%}
-            {%- if collection.image.width >= 1500 -%}{{ collection.image | image_url: width: 1500 }} 1500w,{%- endif -%}
-            {{ collection.image | image_url }} {{ collection.image.width }}w
-          "
-          src="{{ collection.image | image_url: width: 750 }}"
-          sizes="(min-width: {{ settings.page_width }}px) {{ settings.page_width | minus: 100 | divided_by: 2 }}px, (min-width: 750px) calc(50vw - 130px), calc(50vw - 55px)"
-          alt="{{ collection.image.alt | escape }}"
-          width="{{ collection.image.width }}"
-          height="{{ collection.image.height }}"
-        >
+    {%- if collection_art != blank or second_cover != blank -%}
+      <div class="collection-hero__art{% if second_cover != blank %} collection-hero__art--pair{% endif %}">
+        {%- if collection_art != blank -%}
+          {%- assign primary_alt = collection_art.alt -%}
+          {%- if collection_topic == 'poesia' and second_cover != blank -%}
+            {%- assign primary_alt = '' -%}
+          {%- endif -%}
+          {{ collection_art | image_url: width: 640 | image_tag: widths: '160, 280, 420, 640', sizes: '(min-width: 750px) 320px, 65vw', alt: primary_alt }}
+        {%- endif -%}
+        {%- if second_cover != blank -%}
+          {{ second_cover | image_url: width: 420 | image_tag: widths: '160, 280, 420', sizes: '(min-width: 750px) 155px, 28vw', alt: '' }}
+        {%- endif -%}
       </div>
     {%- endif -%}
   </div>
