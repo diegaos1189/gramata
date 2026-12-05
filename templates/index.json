@@ -26,74 +26,10 @@
             "align": "left",
             "text_color": "#ffffff"
           }
-        },
-        "slide_b8mtCh": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/WhatsApp_Image_2026-11-25_at_11.16.23_AM.jpg",
-            "image_alt": "Un fin de semana especial del Colectivo Huracán, con beneficios en librerías independientes del 27 al 30 de noviembre.",
-            "overlay": 0,
-            "eyebrow": "",
-            "heading": "",
-            "text": "",
-            "button_label": "",
-            "link": "",
-            "align": "left",
-            "text_color": "#ffffff"
-          }
-        },
-        "slide_1": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/WhatsApp_Image_2026-11-24_at_3.28.28_PM.jpg",
-            "image_alt": "Book Friday de Penguin Random House, 30 % de descuento del 26 de noviembre al 1 de diciembre. Excepto Distrito Manga.",
-            "overlay": 0,
-            "eyebrow": "",
-            "heading": "",
-            "text": "",
-            "button_label": "",
-            "link": "shopify://collections/editorial-penguin",
-            "align": "left",
-            "text_color": "#ffffff"
-          }
-        },
-        "slide_YXzXYN": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/02.png",
-            "image_alt": "Libros para cuidar de ti. Urano ofrece 20 % de descuento en títulos seleccionados del 1 al 30 de noviembre.",
-            "overlay": 0,
-            "eyebrow": "",
-            "heading": "",
-            "text": "",
-            "button_label": "",
-            "link": "shopify://collections/urano",
-            "align": "left",
-            "text_color": "#ffffff"
-          }
-        },
-        "slide_xDjVPN": {
-          "type": "slide",
-          "settings": {
-            "image": "shopify://shop_images/1850X505_4x-100_1.jpg",
-            "image_alt": "Conquista nuevos mundos. 20 % de descuento en libros de Planeta Cómic y Minotauro.",
-            "overlay": 0,
-            "eyebrow": "",
-            "heading": "",
-            "text": "",
-            "button_label": "",
-            "link": "",
-            "align": "left",
-            "text_color": "#ffffff"
-          }
         }
       },
       "block_order": [
-        "slide_ARycEF",
-        "slide_b8mtCh",
-        "slide_1",
-        "slide_YXzXYN",
-        "slide_xDjVPN"
+        "slide_ARycEF"
       ],
       "settings": {
         "layout": "full",
@@ -127,6 +63,42 @@
         "adapt_height": true,
         "banner_height": 400,
         "banner_radius": 24
+      }
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "libreria-online-1",
+        "products_to_show": 18,
+        "eyebrow": "",
+        "eyebrow_size": 22,
+        "title": "Selección de la librería",
+        "heading_size": "h2",
+        "heading_color": "",
+        "show_divider": true,
+        "accent_color": "",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "columns_desktop": 6,
+        "enable_desktop_slider": false,
+        "full_width": false,
+        "show_view_all": true,
+        "available_only": true,
+        "show_author": true,
+        "view_all_label": "Ver selección completa",
+        "view_all_style": "solid",
+        "color_scheme": "scheme-1",
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": true,
+        "quick_add": "standard",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 44,
+        "padding_bottom": 36
       }
     },
     "trust_badges": {
@@ -168,42 +140,6 @@
         "padding_bottom": 32
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
-      "settings": {
-        "collection": "libreria-online-1",
-        "products_to_show": 18,
-        "available_only": true,
-        "show_author": true,
-        "view_all_label": "Ver selección completa",
-        "eyebrow": "",
-        "eyebrow_size": 22,
-        "title": "Selección de la librería",
-        "heading_size": "h2",
-        "heading_color": "",
-        "show_divider": true,
-        "accent_color": "",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "columns_desktop": 6,
-        "enable_desktop_slider": false,
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "color_scheme": "scheme-1",
-        "image_ratio": "portrait",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": true,
-        "quick_add": "standard",
-        "columns_mobile": "2",
-        "swipe_on_mobile": false,
-        "padding_top": 44,
-        "padding_bottom": 36
-      }
-    },
     "featured_collection_edNJTj": {
       "type": "featured-collection",
       "settings": {
@@ -223,6 +159,9 @@
         "enable_desktop_slider": false,
         "full_width": false,
         "show_view_all": true,
+        "available_only": false,
+        "show_author": false,
+        "view_all_label": "",
         "view_all_style": "solid",
         "color_scheme": "scheme-1",
         "image_ratio": "portrait",
@@ -271,6 +210,9 @@
         "enable_desktop_slider": false,
         "full_width": false,
         "show_view_all": true,
+        "available_only": false,
+        "show_author": false,
+        "view_all_label": "",
         "view_all_style": "outline",
         "color_scheme": "scheme-2",
         "image_ratio": "portrait",
@@ -305,6 +247,9 @@
         "enable_desktop_slider": false,
         "full_width": false,
         "show_view_all": true,
+        "available_only": false,
+        "show_author": false,
+        "view_all_label": "",
         "view_all_style": "outline",
         "color_scheme": "scheme-2",
         "image_ratio": "portrait",
@@ -353,6 +298,9 @@
         "enable_desktop_slider": false,
         "full_width": false,
         "show_view_all": true,
+        "available_only": false,
+        "show_author": false,
+        "view_all_label": "",
         "view_all_style": "outline",
         "color_scheme": "scheme-2",
         "image_ratio": "portrait",
@@ -369,60 +317,12 @@
     },
     "google_reviews": {
       "type": "google-reviews",
-      "blocks": {
-        "review_1": {
-          "type": "review",
-          "settings": {
-            "reviewer_name": "Laura Arango",
-            "review_rating": 5,
-            "review_text": "Es el lugar perfecto para distraerse con un libro y tomar algo delicioso",
-            "review_date": "Hace 3 semanas"
-          }
-        },
-        "review_2": {
-          "type": "review",
-          "settings": {
-            "reviewer_name": "Hector Andrés Silva Gómez",
-            "review_rating": 5,
-            "review_text": "Un lugar muy tranquilo, un excelente café o micheladas excelente para leer tranquilo.",
-            "review_date": "Hace 6 semanas"
-          }
-        },
-        "review_3": {
-          "type": "review",
-          "settings": {
-            "reviewer_name": "Andrea Marone",
-            "review_rating": 5,
-            "review_text": "Hermosa y completísima librería. Siempre busco buena curaduría de poesía, es muy difícil de encontrar.",
-            "review_date": "Hace 13 semanas"
-          }
-        },
-        "review_4": {
-          "type": "review",
-          "settings": {
-            "reviewer_name": "wd Méndez C",
-            "review_rating": 5,
-            "review_text": "Excelente lugar, para tomar un café, un jugo, comer algo, comprar un libro, Excelente para conversar, pasar la tarde, para conversar.",
-            "review_date": "Hace 19 semanas"
-          }
-        },
-        "review_5": {
-          "type": "review",
-          "settings": {
-            "reviewer_name": "Arbey Salazar Blandon",
-            "review_rating": 5,
-            "review_text": "Excelente lugar para comprar libros, tomarse un café y hablar con amigos. Wilson y los muchachos atienden muy bien.",
-            "review_date": "Hace 21 semanas"
-          }
-        }
-      },
-      "block_order": ["review_1", "review_2", "review_3", "review_4", "review_5"],
       "settings": {
         "heading": "Lo que dicen nuestros clientes en Google",
         "heading_size": "h2",
-        "overall_rating": 4.8,
-        "review_count": 643,
-        "google_url": "https://g.page/r/Ca0uBgPFQIR4EAE/review",
+        "overall_rating": 0,
+        "review_count": 0,
+        "google_url": "",
         "button_label": "Ver todas las reseñas en Google",
         "color_scheme": "scheme-1",
         "padding_top": 48,
