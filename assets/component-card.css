@@ -506,6 +506,50 @@
   margin-top: 1rem;
 }
 
+/* Book card redesign: more enticing presentation to drive purchase or inquiry */
+
+.card__author {
+  font-weight: 600;
+  color: rgba(var(--color-foreground), 0.85);
+}
+
+.card:not(.card--horizontal) > .card__content > .card__badge {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.badge--discount {
+  font-weight: 700;
+  letter-spacing: 0.02rem;
+}
+
+.badge--low-stock {
+  background-color: #fdeee0;
+  border-color: #f0b27a;
+  color: #9a4a04;
+  font-weight: 700;
+}
+
+@media screen and (min-width: 990px) {
+  .card--card,
+  .card--standard .card__inner {
+    transition: transform var(--duration-short) ease, box-shadow var(--duration-short) ease;
+  }
+
+  .card-wrapper:hover .card--card,
+  .card-wrapper:hover .card--standard .card__inner {
+    transform: translateY(-0.4rem);
+    box-shadow: 0 1.2rem 2.4rem rgba(var(--color-shadow), 0.18);
+  }
+}
+
+.card__ask-about {
+  --color-button: var(--color-secondary-button);
+  --color-button-text: var(--color-secondary-button-text);
+}
+
 /* Card Shapes */
 
 .card--shape .card__content {
