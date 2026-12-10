@@ -19,6 +19,8 @@ class RestockNotify extends HTMLElement {
       return;
     }
 
+    const name = formData.get('name');
+    const phone = formData.get('phone');
     const email = formData.get('email');
     const webhookUrl = this.dataset.webhookUrl;
     const productId = this.dataset.productId;
@@ -31,7 +33,7 @@ class RestockNotify extends HTMLElement {
       const response = await fetch(`${webhookUrl}/subscribe`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ productId, email }),
+        body: JSON.stringify({ productId, name, phone, email }),
       });
 
       if (!response.ok) {

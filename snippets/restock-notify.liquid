@@ -21,6 +21,33 @@
       <div class="restock-notify__field-wrapper">
         <div class="field">
           <input
+            type="text"
+            name="name"
+            class="field__input"
+            placeholder="{{ 'products.product.restock_notify.name_placeholder' | t }}"
+            aria-label="{{ 'products.product.restock_notify.name_placeholder' | t }}"
+            autocomplete="name"
+            required
+          >
+          <label class="field__label">{{ 'products.product.restock_notify.name_placeholder' | t }}</label>
+        </div>
+        <div class="field">
+          <input
+            type="tel"
+            name="phone"
+            class="field__input"
+            placeholder="{{ 'products.product.restock_notify.phone_placeholder' | t }}"
+            aria-label="{{ 'products.product.restock_notify.phone_placeholder' | t }}"
+            autocomplete="tel"
+            required
+          >
+          <label class="field__label">{{ 'products.product.restock_notify.phone_placeholder' | t }}</label>
+        </div>
+      </div>
+
+      <div class="restock-notify__field-wrapper">
+        <div class="field">
+          <input
             type="email"
             name="email"
             class="field__input"
@@ -71,6 +98,33 @@
         <input type="hidden" name="contact[Origen]" value="Avísame cuando llegue">
         <input type="hidden" name="contact[Producto]" value="{{ product.title | escape }}">
         <input type="hidden" name="contact[body]" value="Aviso de reposición solicitado para: {{ product.title | escape }} ({{ shop.secure_url }}{{ product.url }})">
+
+        <div class="restock-notify__field-wrapper">
+          <div class="field">
+            <input
+              type="text"
+              name="contact[name]"
+              class="field__input"
+              placeholder="{{ 'products.product.restock_notify.name_placeholder' | t }}"
+              aria-label="{{ 'products.product.restock_notify.name_placeholder' | t }}"
+              autocomplete="name"
+              required
+            >
+            <label class="field__label">{{ 'products.product.restock_notify.name_placeholder' | t }}</label>
+          </div>
+          <div class="field">
+            <input
+              type="tel"
+              name="contact[phone]"
+              class="field__input"
+              placeholder="{{ 'products.product.restock_notify.phone_placeholder' | t }}"
+              aria-label="{{ 'products.product.restock_notify.phone_placeholder' | t }}"
+              autocomplete="tel"
+              required
+            >
+            <label class="field__label">{{ 'products.product.restock_notify.phone_placeholder' | t }}</label>
+          </div>
+        </div>
 
         <div class="restock-notify__field-wrapper">
           <div class="field">
