@@ -71,7 +71,6 @@
 .collection-list .card--standard.card--media .card__inner {
   border-radius: 0;
   border: none;
-  --ratio-percent: 52% !important;
 }
 
 .collection-list .card--standard.card--media .card__media {
@@ -82,7 +81,7 @@
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.8) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 68%, rgba(0, 0, 0, 0.55) 100%);
   pointer-events: none;
 }
 
@@ -90,7 +89,7 @@
   position: absolute;
   inset: auto 0 0 0;
   margin: 0;
-  padding: 3rem 2rem 2rem;
+  padding: 2rem 1.8rem 1.8rem;
   display: block;
 }
 
@@ -104,15 +103,14 @@
 
 .collection-list .card--standard.card--media > .card__content .card__heading a {
   color: #fff;
-  font-size: 2.2rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
+  font-size: 1.8rem;
+  font-weight: 600;
+  text-shadow: 0 0.1rem 0.6rem rgba(0, 0, 0, 0.4);
 }
 
 @media screen and (max-width: 749px) {
   .collection-list .card--standard.card--media > .card__content .card__heading a {
-    font-size: 1.8rem;
+    font-size: 1.5rem;
   }
 }
 
