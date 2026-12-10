@@ -4,6 +4,7 @@
   - product: {Object} Product Liquid object
 {% endcomment %}
 {{ 'component-restock-notify.css' | asset_url | stylesheet_tag }}
+{%- assign restock_form_id = 'RestockForm-' | append: product.id -%}
 
 {%- if settings.restock_webhook_url != blank -%}
   <script src="{{ 'restock-notify.js' | asset_url }}" defer="defer"></script>
@@ -55,7 +56,7 @@
     <p class="restock-notify__heading">{{ 'products.product.restock_notify.heading' | t }}</p>
     <p class="restock-notify__text">{{ 'products.product.restock_notify.text' | t }}</p>
 
-    {%- form 'contact', id: 'RestockForm-' | append: product.id, class: 'restock-notify__form' -%}
+    {%- form 'contact', id: restock_form_id, class: 'restock-notify__form' -%}
       {%- if form.posted_successfully? -%}
         <p class="restock-notify__status" role="status">
           {{ 'products.product.restock_notify.success' | t }}
