@@ -69,7 +69,7 @@
       "type": "featured-collection",
       "settings": {
         "collection": "libreria-online-1",
-        "products_to_show": 21,
+        "products_to_show": 20,
         "eyebrow": "",
         "eyebrow_size": 22,
         "title": "Selección de la librería",
@@ -144,7 +144,7 @@
       "type": "featured-collection",
       "settings": {
         "collection": "novedades",
-        "products_to_show": 12,
+        "products_to_show": 15,
         "eyebrow": "",
         "eyebrow_size": 22,
         "title": "Novedades",
