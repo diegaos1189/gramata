@@ -176,6 +176,42 @@
         "padding_bottom": 36
       }
     },
+    "featured_collection_mas_vendidos": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "libros-mas-vendidos",
+        "products_to_show": 12,
+        "eyebrow": "",
+        "eyebrow_size": 22,
+        "title": "Más vendidos",
+        "heading_size": "h2",
+        "heading_color": "",
+        "show_divider": true,
+        "accent_color": "",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "columns_desktop": 6,
+        "enable_desktop_slider": false,
+        "full_width": false,
+        "show_view_all": true,
+        "available_only": true,
+        "show_author": true,
+        "view_all_label": "Ver todos los más vendidos",
+        "view_all_style": "solid",
+        "color_scheme": "scheme-1",
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": true,
+        "quick_add": "standard",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
     "collection_list_categorias": {
       "type": "collection-list",
       "blocks": {
@@ -499,6 +535,7 @@
     "featured_collection",
     "trust_badges",
     "featured_collection_novedades",
+    "featured_collection_mas_vendidos",
     "collection_list_categorias",
     "featured_collection_edNJTj",
     "cinematic_banner_2",
