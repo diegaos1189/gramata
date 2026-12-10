@@ -40,7 +40,12 @@
               </span>
             {%- endcapture -%}
             {%- if collection != blank -%}
-              <a class="collection-editorial__card" href="{{ collection.url }}">{{ card_content }}</a>
+              <a class="collection-editorial__card" href="{{ collection.url }}">
+                {{ card_content }}
+                <span class="collection-editorial__arrow" aria-hidden="true">
+                  {{- 'icon-arrow.svg' | inline_asset_content -}}
+                </span>
+              </a>
             {%- else -%}
               <div class="collection-editorial__card">{{ card_content }}</div>
             {%- endif -%}
