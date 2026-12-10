@@ -215,6 +215,12 @@
     "collection_list_categorias": {
       "type": "collection-list",
       "blocks": {
+        "cat_literatura": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "literatura"
+          }
+        },
         "cat_infantil": {
           "type": "featured_collection",
           "settings": {
@@ -238,20 +244,14 @@
           "settings": {
             "collection": "psicologia"
           }
-        },
-        "cat_politica": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "politica"
-          }
         }
       },
       "block_order": [
+        "cat_literatura",
         "cat_infantil",
         "cat_filosofia",
         "cat_poesia",
-        "cat_psicologia",
-        "cat_politica"
+        "cat_psicologia"
       ],
       "settings": {
         "title": "Explora por categoría",
