@@ -3,8 +3,9 @@
   Accepts:
   - product: {Object} Product Liquid object
 {% endcomment %}
+{{ 'component-restock-notify.css' | asset_url | stylesheet_tag }}
+
 {%- if settings.restock_webhook_url != blank -%}
-  {{ 'component-restock-notify.css' | asset_url | stylesheet_tag }}
   <script src="{{ 'restock-notify.js' | asset_url }}" defer="defer"></script>
 
   <restock-notify
@@ -44,4 +45,55 @@
       <p class="restock-notify__status" data-restock-status role="status" aria-live="polite" hidden></p>
     </form>
   </restock-notify>
+{%- else -%}
+  {%- comment -%}
+    Sin webhook configurado: usamos el formulario de contacto nativo de Shopify.
+    El aviso llega como correo al buzón de notificaciones de la tienda; el aviso
+    al cliente cuando vuelva el stock queda a cargo del equipo de la librería.
+  {%- endcomment -%}
+  <div class="restock-notify">
+    <p class="restock-notify__heading">{{ 'products.product.restock_notify.heading' | t }}</p>
+    <p class="restock-notify__text">{{ 'products.product.restock_notify.text' | t }}</p>
+
+    {%- form 'contact', id: 'RestockForm-' | append: product.id, class: 'restock-notify__form' -%}
+      {%- if form.posted_successfully? -%}
+        <p class="restock-notify__status" role="status">
+          {{ 'products.product.restock_notify.success' | t }}
+        </p>
+      {%- else -%}
+        {%- if form.errors -%}
+          <p class="restock-notify__status" data-error role="alert">
+            {{ form.errors | default_errors }}
+          </p>
+        {%- endif -%}
+
+        <input type="hidden" name="contact[Origen]" value="Avísame cuando llegue">
+        <input type="hidden" name="contact[Producto]" value="{{ product.title | escape }}">
+        <input type="hidden" name="contact[body]" value="Aviso de reposición solicitado para: {{ product.title | escape }} ({{ shop.secure_url }}{{ product.url }})">
+
+        <div class="restock-notify__field-wrapper">
+          <div class="field">
+            <input
+              type="email"
+              name="contact[email]"
+              class="field__input"
+              placeholder="{{ 'products.product.restock_notify.placeholder' | t }}"
+              aria-label="{{ 'products.product.restock_notify.placeholder' | t }}"
+              autocomplete="email"
+              required
+            >
+            <label class="field__label">{{ 'products.product.restock_notify.placeholder' | t }}</label>
+          </div>
+          <button type="submit" class="button button--secondary restock-notify__button">
+            {{ 'products.product.restock_notify.button' | t }}
+          </button>
+        </div>
+
+        <label class="restock-notify__consent">
+          <input type="checkbox" required>
+          <span>{{ 'products.product.restock_notify.consent_html' | t }}</span>
+        </label>
+      {%- endif -%}
+    {%- endform -%}
+  </div>
 {%- endif -%}
