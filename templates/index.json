@@ -410,7 +410,7 @@
       "name": "t:sections.featured-collection.presets.name",
       "settings": {
         "collection": "urano",
-        "products_to_show": 12,
+        "products_to_show": 15,
         "eyebrow": "",
         "eyebrow_size": 28,
         "title": "Editorial Urano",
@@ -516,15 +516,6 @@
             "review_text": "",
             "review_date": "Hace 21 semanas"
           }
-        },
-        "review_9": {
-          "type": "review",
-          "settings": {
-            "reviewer_name": "Francisco Garcia",
-            "review_rating": 5,
-            "review_text": "",
-            "review_date": "Hace 21 semanas"
-          }
         }
       },
       "block_order": [
@@ -535,8 +526,7 @@
         "review_5",
         "review_6",
         "review_7",
-        "review_8",
-        "review_9"
+        "review_8"
       ],
       "settings": {
         "heading": "Lo que dicen nuestros clientes en Google",
