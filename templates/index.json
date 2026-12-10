@@ -263,8 +263,8 @@
       "settings": {
         "title": "Explora por categoría",
         "heading_size": "h2",
-        "image_ratio": "square",
-        "columns_desktop": 6,
+        "image_ratio": "portrait",
+        "columns_desktop": 3,
         "color_scheme": "scheme-2",
         "show_view_all": false,
         "columns_mobile": "2",
