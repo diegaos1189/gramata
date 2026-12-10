@@ -16,6 +16,9 @@
   }
 {%- endstyle -%}
 
+{%- if section.settings.editorial_layout -%}
+  {% render 'collection-list-editorial', section: section %}
+{%- else -%}
 {%- liquid
   assign columns_mobile_int = section.settings.columns_mobile | plus: 0
   assign show_mobile_slider = false
@@ -132,6 +135,7 @@
     {%- endif -%}
   </div>
 </div>
+{%- endif -%}
 
 {% schema %}
 {
@@ -143,6 +147,12 @@
     "groups": ["header", "footer"]
   },
   "settings": [
+    {
+      "type": "checkbox",
+      "id": "editorial_layout",
+      "label": "Diseño editorial",
+      "default": false
+    },
     {
       "type": "inline_richtext",
       "id": "title",
@@ -284,6 +294,11 @@
           "type": "collection",
           "id": "collection",
           "label": "t:sections.collection-list.blocks.featured_collection.settings.collection.label"
+        },
+        {
+          "type": "image_picker",
+          "id": "editorial_image",
+          "label": "Imagen editorial"
         }
       ]
     }

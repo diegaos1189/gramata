@@ -1,0 +1,58 @@
+{{ 'collection-list-editorial.css' | asset_url | stylesheet_tag }}
+
+{%- assign illustrated_collections = 'literatura,infantil,filosofia,poesia,psicologia' | split: ',' -%}
+{%- assign desktop_columns = section.settings.columns_desktop -%}
+{%- assign tablet_columns = desktop_columns | at_most: 3 -%}
+{%- capture image_sizes -%}
+  (min-width: 990px) calc(min(92vw, 1520px) / {{ desktop_columns }}),
+  (min-width: 750px) calc(92vw / {{ tablet_columns }}),
+  calc(92vw / {{ section.settings.columns_mobile }})
+{%- endcapture -%}
+<div class="collection-editorial color-{{ section.settings.color_scheme }} gradient">
+  <div class="collection-editorial__inner section-{{ section.id }}-padding">
+    {%- if section.settings.title != blank -%}
+      <h2 class="collection-editorial__heading {{ section.settings.heading_size }}">{{ section.settings.title }}</h2>
+    {%- endif -%}
+
+    <ul
+      class="collection-editorial__grid{% if section.settings.swipe_on_mobile %} collection-editorial__grid--swipe{% endif %}"
+      style="--editorial-columns: {{ desktop_columns }}; --editorial-tablet-columns: {{ tablet_columns }}; --editorial-mobile-columns: {{ section.settings.columns_mobile }};"
+      role="list"
+    >
+      {%- for block in section.blocks -%}
+        {%- assign collection = block.settings.collection -%}
+        {%- if collection != blank or request.design_mode -%}
+          <li {{ block.shopify_attributes }}>
+            {%- capture card_content -%}
+              {%- assign image = block.settings.editorial_image -%}
+              {%- if image != blank -%}
+                {{ image | image_url: width: 1100 | image_tag: widths: '240, 360, 540, 750, 1100', sizes: image_sizes, loading: 'lazy', alt: '' }}
+              {%- elsif illustrated_collections contains collection.handle -%}
+                {%- assign asset = 'editorial-' | append: collection.handle | append: '.webp' -%}
+                <img src="{{ asset | asset_url }}" width="700" height="1050" alt="" loading="lazy" decoding="async">
+              {%- elsif collection.featured_image != blank -%}
+                {{ collection.featured_image | image_url: width: 1100 | image_tag: widths: '240, 360, 540, 750, 1100', sizes: image_sizes, loading: 'lazy', alt: '' }}
+              {%- else -%}
+                {{ 'collection-apparel-1' | placeholder_svg_tag }}
+              {%- endif -%}
+              <span class="collection-editorial__label">
+                {{ collection.title | default: 'Colección' | escape }}
+              </span>
+            {%- endcapture -%}
+            {%- if collection != blank -%}
+              <a class="collection-editorial__card" href="{{ collection.url }}">{{ card_content }}</a>
+            {%- else -%}
+              <div class="collection-editorial__card">{{ card_content }}</div>
+            {%- endif -%}
+          </li>
+        {%- endif -%}
+      {%- endfor -%}
+    </ul>
+
+    {%- if section.settings.show_view_all and section.blocks.size < collections.size -%}
+      <div class="center collection-list-view-all">
+        <a class="button" href="{{ routes.collections_url }}">{{ 'sections.collection_list.view_all' | t }}</a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>

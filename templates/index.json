@@ -255,10 +255,11 @@
       ],
       "settings": {
         "title": "Explora por categoría",
-        "heading_size": "h2",
+        "editorial_layout": true,
+        "heading_size": "h1",
         "image_ratio": "portrait",
         "columns_desktop": 5,
-        "color_scheme": "scheme-2",
+        "color_scheme": "scheme-1",
         "show_view_all": false,
         "columns_mobile": "2",
         "swipe_on_mobile": false,

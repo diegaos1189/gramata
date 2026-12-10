@@ -1,0 +1,97 @@
+.collection-editorial__inner {
+  width: min(100% - 8vw, 1520px);
+  margin-inline: auto;
+}
+
+.collection-editorial__heading {
+  margin: 0 0 clamp(16px, 2vw, 28px);
+  font-family: var(--font-body-family);
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+}
+
+.collection-editorial__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--editorial-mobile-columns), minmax(0, 1fr));
+  gap: 8px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.collection-editorial__card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  aspect-ratio: 2 / 3;
+  padding: clamp(10px, 1.4vw, 22px);
+  background: #4e473f;
+  color: #fff;
+  text-decoration: none;
+}
+
+.collection-editorial__card > :is(img, svg),
+.collection-editorial__card::after {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.collection-editorial__card > :is(img, svg) {
+  z-index: -2;
+  object-fit: cover;
+}
+
+.collection-editorial__card::after {
+  z-index: -1;
+  content: '';
+  background: linear-gradient(to top, rgb(0 0 0 / 76%), rgb(0 0 0 / 30%) 33%, transparent 66%);
+}
+
+.collection-editorial__label {
+  font-size: clamp(1.5rem, 1.5vw, 2.2rem);
+  font-weight: 600;
+  letter-spacing: 0;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+a.collection-editorial__card:hover .collection-editorial__label {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+a.collection-editorial__card:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -5px;
+}
+
+@media screen and (max-width: 749px) {
+  .collection-editorial__grid--swipe {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc(85% / var(--editorial-mobile-columns));
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+
+  .collection-editorial__grid--swipe > li {
+    scroll-snap-align: start;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .collection-editorial__grid {
+    grid-template-columns: repeat(var(--editorial-tablet-columns), minmax(0, 1fr));
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .collection-editorial__grid {
+    grid-template-columns: repeat(var(--editorial-columns), minmax(0, 1fr));
+  }
+}
