@@ -52,7 +52,7 @@
     endif
   -%}
 
-  <product-component view-event-payload="{{ card_product | standard_event_data: 'view', context: product_view_context | escape }}">
+  <product-component class="product-grid-card" view-event-payload="{{ card_product | standard_event_data: 'view', context: product_view_context | escape }}">
     <div class="card-wrapper product-card-wrapper underline-links-hover">
       <div
         class="
@@ -593,7 +593,7 @@
                 <span aria-hidden="true">-{{ discount_percentage }}%</span>
               </span>
             {%- endif -%}
-            {%- if show_low_stock -%}
+            {%- if show_low_stock and card_product.featured_media == blank -%}
               <span class="badge badge--bottom-left badge--low-stock">
                 {%- if low_stock_variant.inventory_quantity == 1 -%}
                   ¡Última unidad!
