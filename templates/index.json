@@ -155,7 +155,7 @@
         "description": "",
         "show_description": false,
         "description_style": "body",
-        "columns_desktop": 6,
+        "columns_desktop": 5,
         "enable_desktop_slider": false,
         "full_width": false,
         "show_view_all": true,
@@ -254,8 +254,8 @@
         "cat_psicologia"
       ],
       "settings": {
-        "title": "Explora por categoría",
         "editorial_layout": true,
+        "title": "Explora por categoría",
         "heading_size": "h1",
         "image_ratio": "portrait",
         "columns_desktop": 5,
