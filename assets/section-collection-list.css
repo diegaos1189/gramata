@@ -59,3 +59,63 @@
 .collection-list-view-all {
   margin-top: 2rem;
 }
+
+.collection-list .card--standard.card--media {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1.2rem;
+  box-shadow: 0 0.4rem 1.2rem rgba(var(--color-shadow), 0.14);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.collection-list .card--standard.card--media .card__inner {
+  border-radius: 0;
+  border: none;
+}
+
+.collection-list .card--standard.card--media .card__media {
+  position: relative;
+}
+
+.collection-list .card--standard.card--media .card__media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 45%, rgba(0, 0, 0, 0.8) 100%);
+  pointer-events: none;
+}
+
+.collection-list .card--standard.card--media > .card__content {
+  position: absolute;
+  inset: auto 0 0 0;
+  margin: 0;
+  padding: 2rem 1.6rem 1.6rem;
+  display: block;
+}
+
+.collection-list .card--standard.card--media > .card__content .card__information {
+  text-align: center;
+}
+
+.collection-list .card--standard.card--media > .card__content .card__heading {
+  margin: 0;
+}
+
+.collection-list .card--standard.card--media > .card__content .card__heading a {
+  color: #fff;
+  font-size: 1.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.collection-list .card--standard.card--media > .card__content .icon-wrap svg {
+  color: #fff;
+}
+
+@media screen and (min-width: 750px) {
+  .collection-list .card--standard.card--media:hover {
+    transform: translateY(-0.4rem);
+    box-shadow: 0 1.2rem 2.4rem rgba(var(--color-shadow), 0.24);
+  }
+}
