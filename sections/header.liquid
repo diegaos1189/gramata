@@ -12,6 +12,10 @@
   <link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}" media="print" onload="this.media='all'">
 {%- endif -%}
 
+{%- if section.settings.show_search_bar -%}
+  <link rel="stylesheet" href="{{ 'component-header-search-bar.css' | asset_url }}" media="print" onload="this.media='all'">
+{%- endif -%}
+
 {%- if section.settings.menu_type_desktop == 'mega' -%}
   <link rel="stylesheet" href="{{ 'component-mega-menu.css' | asset_url }}" media="print" onload="this.media='all'">
 {%- endif -%}
@@ -374,6 +378,14 @@
       </a>
     </div>
   </header>
+
+  {%- if section.settings.show_search_bar -%}
+    <div class="header__search-bar">
+      <div class="page-width">
+        {%- render 'header-search-bar' -%}
+      </div>
+    </div>
+  {%- endif -%}
 </{{ header_tag }}>
 
 {%- if settings.cart_type == 'notification' -%}
@@ -611,6 +623,17 @@
       "unit": "px",
       "default": 12,
       "label": "Tamaño de letra del menú"
+    },
+    {
+      "type": "header",
+      "content": "Buscador"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_search_bar",
+      "default": true,
+      "label": "Mostrar barra de búsqueda debajo del menú",
+      "info": "Además del ícono de lupa, muestra un campo de búsqueda siempre visible debajo del menú para encontrar libros más fácilmente."
     },
     {
       "type": "select",

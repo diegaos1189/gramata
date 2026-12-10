@@ -1,0 +1,19 @@
+.header__search-bar {
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.08);
+  padding: 1.2rem 1.5rem;
+}
+
+.header__search-bar .page-width {
+  display: flex;
+  justify-content: center;
+}
+
+.search-bar__content {
+  position: relative;
+  width: 100%;
+  max-width: 48rem;
+}
+
+.search-bar__form {
+  width: 100%;
+}
