@@ -560,11 +560,6 @@
   }
 }
 
-.card__ask-about {
-  --color-button: var(--color-secondary-button);
-  --color-button-text: var(--color-secondary-button-text);
-}
-
 /* Card Shapes */
 
 .card--shape .card__content {

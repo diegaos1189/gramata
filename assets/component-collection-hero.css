@@ -43,8 +43,6 @@
 }
 
 .collection-hero__link {
-  --color-button: 129, 49, 65;
-  --color-button-text: 255, 255, 255;
   min-height: 4.4rem;
   margin-top: 1.8rem;
 }

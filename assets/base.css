@@ -6,6 +6,7 @@ collection-component {
 :root {
   --alpha-button-background: 1;
   --alpha-button-border: 1;
+  --grammata-primary-button: 155, 58, 69;
   --alpha-link: 0.85;
   --alpha-badge-border: 0.1;
   --focused-base-outline: 0.2rem solid rgba(var(--color-foreground), 0.5);
@@ -1188,6 +1189,13 @@ deferred-media {
 
 /* component-button */
 /* Button - default */
+
+.button:not(.button--secondary, .button--tertiary),
+.shopify-challenge__button,
+.customer button {
+  --color-button: var(--grammata-primary-button);
+  --color-button-text: 255, 255, 255;
+}
 
 .button--secondary,
 .button--tertiary {
