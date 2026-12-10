@@ -217,27 +217,39 @@
       "blocks": {
         "cat_literatura": {
           "type": "featured_collection",
-          "settings": { "collection": "literatura" }
+          "settings": {
+            "collection": "literatura"
+          }
         },
         "cat_infantil": {
           "type": "featured_collection",
-          "settings": { "collection": "infantil" }
+          "settings": {
+            "collection": "infantil"
+          }
         },
         "cat_filosofia": {
           "type": "featured_collection",
-          "settings": { "collection": "filosofia" }
+          "settings": {
+            "collection": "filosofia"
+          }
         },
         "cat_poesia": {
           "type": "featured_collection",
-          "settings": { "collection": "poesia" }
+          "settings": {
+            "collection": "poesia"
+          }
         },
         "cat_psicologia": {
           "type": "featured_collection",
-          "settings": { "collection": "psicologia" }
+          "settings": {
+            "collection": "psicologia"
+          }
         },
         "cat_politica": {
           "type": "featured_collection",
-          "settings": { "collection": "politica" }
+          "settings": {
+            "collection": "politica"
+          }
         }
       },
       "block_order": [
@@ -255,7 +267,10 @@
         "columns_desktop": 6,
         "color_scheme": "scheme-2",
         "show_view_all": false,
-        "columns_mobile": "2"
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
       }
     },
     "featured_collection_edNJTj": {
@@ -392,7 +407,7 @@
         "button_link": "shopify://collections/urano",
         "banner_width": 1400,
         "adapt_height": true,
-        "banner_height": 500,
+        "banner_height": 400,
         "banner_radius": 0
       }
     },
@@ -482,7 +497,13 @@
           }
         }
       },
-      "block_order": ["review_1", "review_2", "review_3", "review_4", "review_5"],
+      "block_order": [
+        "review_1",
+        "review_2",
+        "review_3",
+        "review_4",
+        "review_5"
+      ],
       "settings": {
         "heading": "Lo que dicen nuestros clientes en Google",
         "heading_size": "h2",
