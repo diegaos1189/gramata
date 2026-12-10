@@ -140,6 +140,88 @@
         "padding_bottom": 32
       }
     },
+    "featured_collection_novedades": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "novedades",
+        "products_to_show": 12,
+        "eyebrow": "",
+        "eyebrow_size": 22,
+        "title": "Novedades",
+        "heading_size": "h2",
+        "heading_color": "",
+        "show_divider": true,
+        "accent_color": "",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "columns_desktop": 6,
+        "enable_desktop_slider": false,
+        "full_width": false,
+        "show_view_all": true,
+        "available_only": true,
+        "show_author": true,
+        "view_all_label": "Ver todas las novedades",
+        "view_all_style": "solid",
+        "color_scheme": "scheme-1",
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": true,
+        "quick_add": "standard",
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
+    "collection_list_categorias": {
+      "type": "collection-list",
+      "blocks": {
+        "cat_literatura": {
+          "type": "featured_collection",
+          "settings": { "collection": "literatura" }
+        },
+        "cat_infantil": {
+          "type": "featured_collection",
+          "settings": { "collection": "infantil" }
+        },
+        "cat_filosofia": {
+          "type": "featured_collection",
+          "settings": { "collection": "filosofia" }
+        },
+        "cat_poesia": {
+          "type": "featured_collection",
+          "settings": { "collection": "poesia" }
+        },
+        "cat_psicologia": {
+          "type": "featured_collection",
+          "settings": { "collection": "psicologia" }
+        },
+        "cat_politica": {
+          "type": "featured_collection",
+          "settings": { "collection": "politica" }
+        }
+      },
+      "block_order": [
+        "cat_literatura",
+        "cat_infantil",
+        "cat_filosofia",
+        "cat_poesia",
+        "cat_psicologia",
+        "cat_politica"
+      ],
+      "settings": {
+        "title": "Explora por categoría",
+        "heading_size": "h2",
+        "image_ratio": "square",
+        "columns_desktop": 6,
+        "color_scheme": "scheme-2",
+        "show_view_all": false,
+        "columns_mobile": "2"
+      }
+    },
     "featured_collection_edNJTj": {
       "type": "featured-collection",
       "settings": {
@@ -416,6 +498,8 @@
     "cinematic_hero",
     "featured_collection",
     "trust_badges",
+    "featured_collection_novedades",
+    "collection_list_categorias",
     "featured_collection_edNJTj",
     "cinematic_banner_2",
     "featured_collection_mG3j9G",
