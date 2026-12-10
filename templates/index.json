@@ -489,6 +489,42 @@
             "review_text": "Excelente lugar para comprar libros, tomarse un café y hablar con amigos. Wilson y los muchachos atienden muy bien.",
             "review_date": "Hace 21 semanas"
           }
+        },
+        "review_6": {
+          "type": "review",
+          "settings": {
+            "reviewer_name": "María Cristina Gaviria",
+            "review_rating": 5,
+            "review_text": "Recomendado! ambiente tranquilo para comprar libros o disfrutar de un buen libro, café y una buena conversación.",
+            "review_date": "Hace 16 semanas"
+          }
+        },
+        "review_7": {
+          "type": "review",
+          "settings": {
+            "reviewer_name": "Lizeth Gomez Ardila",
+            "review_rating": 5,
+            "review_text": "",
+            "review_date": "Hace 21 semanas"
+          }
+        },
+        "review_8": {
+          "type": "review",
+          "settings": {
+            "reviewer_name": "Maximiliano Castagna Ricardo",
+            "review_rating": 5,
+            "review_text": "",
+            "review_date": "Hace 21 semanas"
+          }
+        },
+        "review_9": {
+          "type": "review",
+          "settings": {
+            "reviewer_name": "Francisco Garcia",
+            "review_rating": 5,
+            "review_text": "",
+            "review_date": "Hace 21 semanas"
+          }
         }
       },
       "block_order": [
@@ -496,7 +532,11 @@
         "review_2",
         "review_3",
         "review_4",
-        "review_5"
+        "review_5",
+        "review_6",
+        "review_7",
+        "review_8",
+        "review_9"
       ],
       "settings": {
         "heading": "Lo que dicen nuestros clientes en Google",
