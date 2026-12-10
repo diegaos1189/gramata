@@ -123,7 +123,12 @@
         {% endform %}
 
         {%- if section.settings.disclaimer != blank -%}
-          <p class="email-popup__disclaimer">{{ section.settings.disclaimer }}</p>
+          <p class="email-popup__disclaimer">
+            {{ section.settings.disclaimer }}
+            {%- if shop.privacy_policy -%}
+              <a href="{{ shop.privacy_policy.url }}" target="_blank" rel="noopener">Política de privacidad</a>.
+            {%- endif -%}
+          </p>
         {%- endif -%}
       </div>
     </div>
@@ -211,19 +216,22 @@
       "type": "checkbox",
       "id": "ask_name",
       "label": "Pedir nombre",
-      "default": true
+      "info": "Recomendado dejar desactivado: pedir solo el correo reduce el abandono del formulario. El nombre se puede pedir después, por ejemplo en el correo de bienvenida.",
+      "default": false
     },
     {
       "type": "checkbox",
       "id": "ask_birthday",
       "label": "Pedir fecha de nacimiento",
-      "default": true
+      "info": "Recomendado dejar desactivado: pedir solo el correo reduce el abandono del formulario. La fecha de nacimiento se puede pedir después, por ejemplo en el correo de bienvenida.",
+      "default": false
     },
     {
       "type": "text",
       "id": "disclaimer",
       "label": "Texto legal pequeño",
-      "default": "Puedes darte de baja cuando quieras."
+      "default": "Al suscribirte aceptas el tratamiento de tus datos personales según nuestra",
+      "info": "Debe terminar sin punto final: el enlace a la política de privacidad se agrega automáticamente después (requiere tener una política de privacidad configurada en Configuración -> Políticas)."
     },
     {
       "type": "color_scheme",

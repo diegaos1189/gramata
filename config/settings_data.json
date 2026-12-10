@@ -143,9 +143,9 @@
                                                                           "heading_size":  "h2",
                                                                           "text":  "\u003cp\u003eRecibe novedades y ofertas exclusivas de libros en tu correo.\u003c/p\u003e",
                                                                           "discount_code":  "BIENVENIDO10",
-                                                                          "ask_name":  true,
-                                                                          "ask_birthday":  true,
-                                                                          "disclaimer":  "Puedes darte de baja cuando quieras.",
+                                                                          "ask_name":  false,
+                                                                          "ask_birthday":  false,
+                                                                          "disclaimer":  "Al suscribirte aceptas el tratamiento de tus datos personales según nuestra",
                                                                           "color_scheme":  ""
                                                                       }
                                                      }
