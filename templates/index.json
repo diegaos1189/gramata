@@ -140,6 +140,61 @@
         "padding_bottom": 32
       }
     },
+    "collection_list_categorias": {
+      "type": "collection-list",
+      "blocks": {
+        "cat_literatura": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "literatura"
+          }
+        },
+        "cat_infantil": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "infantil"
+          }
+        },
+        "cat_filosofia": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "filosofia"
+          }
+        },
+        "cat_poesia": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "poesia"
+          }
+        },
+        "cat_psicologia": {
+          "type": "featured_collection",
+          "settings": {
+            "collection": "psicologia"
+          }
+        }
+      },
+      "block_order": [
+        "cat_literatura",
+        "cat_infantil",
+        "cat_filosofia",
+        "cat_poesia",
+        "cat_psicologia"
+      ],
+      "settings": {
+        "editorial_layout": true,
+        "title": "Explora por categoría",
+        "heading_size": "h1",
+        "image_ratio": "portrait",
+        "columns_desktop": 5,
+        "color_scheme": "scheme-1",
+        "show_view_all": false,
+        "columns_mobile": "2",
+        "swipe_on_mobile": false,
+        "padding_top": 36,
+        "padding_bottom": 36
+      }
+    },
     "featured_collection_novedades": {
       "type": "featured-collection",
       "settings": {
@@ -206,61 +261,6 @@
         "show_vendor": false,
         "show_rating": true,
         "quick_add": "standard",
-        "columns_mobile": "2",
-        "swipe_on_mobile": false,
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
-    },
-    "collection_list_categorias": {
-      "type": "collection-list",
-      "blocks": {
-        "cat_literatura": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "literatura"
-          }
-        },
-        "cat_infantil": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "infantil"
-          }
-        },
-        "cat_filosofia": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "filosofia"
-          }
-        },
-        "cat_poesia": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "poesia"
-          }
-        },
-        "cat_psicologia": {
-          "type": "featured_collection",
-          "settings": {
-            "collection": "psicologia"
-          }
-        }
-      },
-      "block_order": [
-        "cat_literatura",
-        "cat_infantil",
-        "cat_filosofia",
-        "cat_poesia",
-        "cat_psicologia"
-      ],
-      "settings": {
-        "editorial_layout": true,
-        "title": "Explora por categoría",
-        "heading_size": "h1",
-        "image_ratio": "portrait",
-        "columns_desktop": 5,
-        "color_scheme": "scheme-1",
-        "show_view_all": false,
         "columns_mobile": "2",
         "swipe_on_mobile": false,
         "padding_top": 36,
@@ -580,8 +580,8 @@
     "featured_collection",
     "trust_badges",
     "featured_collection_novedades",
-    "featured_collection_mas_vendidos",
     "collection_list_categorias",
+    "featured_collection_mas_vendidos",
     "featured_collection_edNJTj",
     "cinematic_banner_2",
     "featured_collection_mG3j9G",
