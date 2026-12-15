@@ -97,3 +97,7 @@
 .collection__view-all a:not(.link) {
   margin-top: 1rem;
 }
+
+.product-grid .grid__item:has(.card--text) {
+  order: 1;
+}
