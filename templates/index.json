@@ -235,7 +235,7 @@
       "type": "featured-collection",
       "settings": {
         "collection": "libros-mas-vendidos",
-        "products_to_show": 15,
+        "products_to_show": 20,
         "eyebrow": "",
         "eyebrow_size": 22,
         "title": "Más vendidos",
