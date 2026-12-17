@@ -323,7 +323,7 @@
       "name": "t:sections.featured-collection.presets.name",
       "settings": {
         "collection": "editorial-planeta",
-        "products_to_show": 12,
+        "products_to_show": 20,
         "eyebrow": "",
         "eyebrow_size": 28,
         "title": "Editorial Planeta",
