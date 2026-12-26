@@ -11,7 +11,7 @@
     if block.settings.name != blank and block.settings.address != blank
       assign published = published | plus: 1
       if first_map == ''
-        assign first_map = 'Librería Grámmata, ' | append: block.settings.address | append: ', ' | append: block.settings.city
+        assign first_map = block.settings.address | append: ', ' | append: block.settings.city | append: ', Colombia'
       endif
     endif
   endfor
@@ -29,7 +29,7 @@
         {%- assign position = 0 -%}
         {%- for block in section.blocks -%}
           {%- if block.settings.name != blank and block.settings.address != blank -%}
-            {%- assign query = 'Librería Grámmata, ' | append: block.settings.address | append: ', ' | append: block.settings.city -%}
+            {%- assign query = block.settings.address | append: ', ' | append: block.settings.city | append: ', Colombia' -%}
             <details
               class="gs__sede"
               data-map="{{ query | url_encode }}"
