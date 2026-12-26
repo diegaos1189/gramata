@@ -585,7 +585,7 @@
       "type": "gramata-hero",
       "settings": {
         "heading": "Entra por un libro, quédate la tarde",
-        "text": "<p>Seis sedes para leer sin prisa y una librería en línea que llega a toda Colombia.</p>",
+        "text": "<p>Un lugar para leer sin prisa y una librería en línea que llega a toda Colombia.</p>",
         "button_label": "Explorar los libros",
         "button_link": "shopify://collections/libreria-online-1",
         "link_label": "Encuentra tu sede",
@@ -652,7 +652,7 @@
         "heading": "Hoy quiero leer",
         "ask_text": "¿Aún no te decides?",
         "ask_label": "Pregúntale a un librero",
-        "whatsapp": "573014266918",
+        "whatsapp": "",
         "whatsapp_message": "Hola, quiero que me recomienden un libro.",
         "color_scheme": "scheme-2"
       }
