@@ -3,9 +3,24 @@
   below the header navigation so visitors can search for a book without
   needing to find the small search icon first.
 
+  Accepts:
+  - label: {String} Text shown next to the field
+  - placeholder: {String} Hint shown inside the field
+
   Usage:
-  {% render 'header-search-bar' %}
+  {% render 'header-search-bar', label: 'Encuentra tu próxima lectura', placeholder: 'Título, autor o ISBN' %}
 {% endcomment %}
+
+{%- liquid
+  assign search_label = label
+  if search_label == blank
+    assign search_label = 'general.search.search' | t
+  endif
+  assign search_placeholder = placeholder
+  if search_placeholder == blank
+    assign search_placeholder = 'general.search.search' | t
+  endif
+-%}
 
 <div class="search-bar__content">
   {%- if settings.predictive_search_enabled -%}
@@ -13,53 +28,56 @@
   {%- else -%}
     <search-form class="search-bar__form">
   {%- endif -%}
-  <form action="{{ routes.search_url }}" method="get" role="search" class="search search-bar__form">
-    <div class="field">
-      <input
-        class="search__input field__input"
-        id="Search-In-Bar"
-        type="search"
-        name="q"
-        value="{{ search.terms | escape }}"
-        placeholder="{{ 'general.search.search' | t }}"
-        {%- if settings.predictive_search_enabled -%}
-          role="combobox"
-          aria-expanded="false"
-          aria-owns="predictive-search-results"
-          aria-controls="predictive-search-results"
-          aria-haspopup="listbox"
-          aria-autocomplete="list"
-          autocorrect="off"
-          autocomplete="off"
-          autocapitalize="off"
-          spellcheck="false"
-        {%- endif -%}
-      >
-      <label class="field__label" for="Search-In-Bar">{{ 'general.search.search' | t }}</label>
-      <input type="hidden" name="options[prefix]" value="last">
-      <button
-        type="reset"
-        class="reset__button field__button{% if search.terms == blank %} hidden{% endif %}"
-        aria-label="{{ 'general.search.reset' | t }}"
-      >
-        <span class="svg-wrapper">
-          {{- 'icon-reset.svg' | inline_asset_content -}}
-        </span>
-      </button>
-      <button class="search__button field__button" aria-label="{{ 'general.search.search' | t }}">
-        <span class="svg-wrapper">
-          {{- 'icon-search.svg' | inline_asset_content -}}
-        </span>
-      </button>
-    </div>
-
-    {%- if settings.predictive_search_enabled -%}
-      <div class="predictive-search predictive-search--header" tabindex="-1" data-predictive-search>
-        {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
+  <form action="{{ routes.search_url }}" method="get" role="search" class="search search-bar__row">
+    <label class="search-bar__label" for="Search-In-Bar">{{ search_label | escape }}</label>
+    <div class="search-bar__control">
+      <div class="field">
+        <input
+          class="search__input field__input"
+          id="Search-In-Bar"
+          type="search"
+          name="q"
+          value="{{ search.terms | escape }}"
+          placeholder="{{ search_placeholder | escape }}"
+          {%- if settings.predictive_search_enabled -%}
+            role="combobox"
+            aria-expanded="false"
+            aria-owns="predictive-search-results"
+            aria-controls="predictive-search-results"
+            aria-haspopup="listbox"
+            aria-autocomplete="list"
+            autocorrect="off"
+            autocomplete="off"
+            autocapitalize="off"
+            spellcheck="false"
+          {%- endif -%}
+        >
+        <input type="hidden" name="options[prefix]" value="last">
+        <button
+          type="reset"
+          class="reset__button field__button{% if search.terms == blank %} hidden{% endif %}"
+          aria-label="{{ 'general.search.reset' | t }}"
+        >
+          <span class="svg-wrapper">
+            {{- 'icon-reset.svg' | inline_asset_content -}}
+          </span>
+        </button>
       </div>
+      <button type="submit" class="search-bar__submit">
+        Buscar
+        <span class="svg-wrapper" aria-hidden="true">
+          {{- 'icon-arrow.svg' | inline_asset_content -}}
+        </span>
+      </button>
 
-      <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
-    {%- endif -%}
+      {%- if settings.predictive_search_enabled -%}
+        <div class="predictive-search predictive-search--header" tabindex="-1" data-predictive-search>
+          {%- render 'loading-spinner', class: 'predictive-search__loading-state' -%}
+        </div>
+
+        <span class="predictive-search-status visually-hidden" role="status" aria-hidden="true"></span>
+      {%- endif -%}
+    </div>
   </form>
   {%- if settings.predictive_search_enabled -%}
     </predictive-search>

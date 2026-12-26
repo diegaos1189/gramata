@@ -382,7 +382,10 @@
   {%- if section.settings.show_search_bar -%}
     <div class="header__search-bar">
       <div class="page-width">
-        {%- render 'header-search-bar' -%}
+        {%- render 'header-search-bar',
+          label: section.settings.search_bar_label,
+          placeholder: section.settings.search_bar_placeholder
+        -%}
       </div>
     </div>
   {%- endif -%}
@@ -634,6 +637,18 @@
       "default": true,
       "label": "Mostrar barra de búsqueda debajo del menú",
       "info": "Además del ícono de lupa, muestra un campo de búsqueda siempre visible debajo del menú para encontrar libros más fácilmente."
+    },
+    {
+      "type": "text",
+      "id": "search_bar_label",
+      "default": "Encuentra tu próxima lectura",
+      "label": "Texto junto al buscador"
+    },
+    {
+      "type": "text",
+      "id": "search_bar_placeholder",
+      "default": "Título, autor o ISBN",
+      "label": "Ayuda dentro del buscador"
     },
     {
       "type": "select",
