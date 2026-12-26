@@ -12,21 +12,28 @@
       assign fallback = 'infantil'
   endcase
   assign description_key = 'collection_intro.' | append: fallback
-  assign collection_art = nil
-  assign second_cover = nil
-  if section.settings.show_collection_image
-    assign collection_art = collection.image
-  endif
-  if collection_topic == 'poesia' and collection_art == blank
-    assign collection_art = all_products['libro-gramatica-del-asombro-carlos-palacio-9788490022269'].featured_image
-    assign second_cover = all_products['libro-dios-tambien-es-una-perra-9789585296855'].featured_image
-  endif
 -%}
 
-<div class="page-width">
-  {%- render 'breadcrumbs', collection: collection -%}
-  <div class="collection-hero color-{{ section.settings.color_scheme }}{% if collection_topic == 'poesia' %} collection-hero--poetry{% endif %}{% if collection_art != blank or second_cover != blank %} collection-hero--with-image{% endif %}">
+{%- capture covers -%}
+  {%- assign cover_count = 0 -%}
+  {%- unless section.settings.show_collection_image and collection.image != blank -%}
+    {%- for product in collection.products -%}
+      {%- assign cover = product.featured_image -%}
+      {%- if product.available and cover != blank and cover.width >= 200 and cover.aspect_ratio < 0.85 -%}
+        {%- assign cover_count = cover_count | plus: 1 -%}
+        <a class="collection-hero__cover" href="{{ product.url }}" style="--n: {{ cover_count }};">
+          {{ cover | image_url: width: 480 | image_tag: widths: '160, 240, 360, 480', sizes: '(min-width: 990px) 170px, 28vw', alt: product.title, loading: 'eager' }}
+        </a>
+      {%- endif -%}
+      {%- if cover_count == 4 -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+  {%- endunless -%}
+{%- endcapture -%}
+
+<div class="collection-hero color-{{ section.settings.color_scheme }}">
+  <div class="collection-hero__inner page-width">
     <div class="collection-hero__text-wrapper">
+      {%- render 'breadcrumbs', collection: collection -%}
       <h1 class="collection-hero__title">{{ collection.title | escape }}</h1>
       {%- if section.settings.show_collection_description -%}
         <div class="collection-hero__description rte">
@@ -37,24 +44,17 @@
           {%- endif -%}
         </div>
       {%- endif -%}
-      <a class="button collection-hero__link" href="#ProductGridContainer">{{ 'collection_intro.explore' | t }}</a>
     </div>
 
-    {%- if collection_art != blank or second_cover != blank -%}
-      <div class="collection-hero__art{% if second_cover != blank %} collection-hero__art--pair{% endif %}">
-        {%- if collection_art != blank -%}
-          {%- assign primary_alt = collection_art.alt -%}
-          {%- if collection_topic == 'poesia' and second_cover != blank -%}
-            {%- assign primary_alt = '' -%}
-          {%- endif -%}
-          {{ collection_art | image_url: width: 640 | image_tag: widths: '160, 280, 420, 640', sizes: '(min-width: 750px) 320px, 65vw', alt: primary_alt }}
-        {%- endif -%}
-        {%- if second_cover != blank -%}
-          {{ second_cover | image_url: width: 420 | image_tag: widths: '160, 280, 420', sizes: '(min-width: 750px) 155px, 28vw', alt: '' }}
-        {%- endif -%}
+    {%- if section.settings.show_collection_image and collection.image != blank -%}
+      <div class="collection-hero__photo">
+        {{ collection.image | image_url: width: 1100 | image_tag: widths: '360, 550, 750, 1100', sizes: '(min-width: 990px) 45vw, 92vw', loading: 'eager' }}
       </div>
+    {%- elsif cover_count >= 3 -%}
+      <div class="collection-hero__covers">{{ covers }}</div>
     {%- endif -%}
   </div>
+  {%- render 'gramata-shelf-nav', collection: collection -%}
 </div>
 
 {% schema %}

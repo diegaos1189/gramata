@@ -93,10 +93,67 @@
     }
   }
 
+  // "Ver más libros": agrega la página siguiente sin recargar.
+  class GramataMore extends HTMLElement {
+    connectedCallback() {
+      this.addEventListener('click', (event) => {
+        const button = event.target.closest('.gc-more__button');
+        if (!button || event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        this.load(button);
+      });
+    }
+
+    async load(button) {
+      if (this.busy) return;
+      this.busy = true;
+      button.classList.add('is-loading');
+      button.textContent = 'Buscando en los estantes…';
+      const url = new URL(button.href);
+      const page = Number(url.searchParams.get('page')) || 2;
+
+      try {
+        const request = new URL(url);
+        request.searchParams.set('section_id', this.dataset.section);
+        const response = await fetch(request);
+        if (!response.ok) throw new Error(response.status);
+        const html = new DOMParser().parseFromString(await response.text(), 'text/html');
+        const items = [...html.querySelectorAll('#product-grid > li')];
+        const next = html.querySelector('gramata-more');
+        if (!items.length || !next) throw new Error('empty');
+
+        // Los libros sin portada van al final de su propia tanda, no de toda la lista.
+        items.forEach((item, index) => {
+          item.classList.remove('scroll-trigger', 'animate--slide-in');
+          item.classList.add('gc-arrive');
+          item.style.setProperty('--i', index % 10);
+          item.style.order = page * 2 + (item.querySelector('.card--text') ? 1 : 0);
+        });
+        document.getElementById('product-grid').append(...items);
+        this.innerHTML = next.innerHTML;
+        items[0].querySelector('.card > .card__content .card__heading a')?.focus({ preventScroll: true });
+      } catch {
+        window.location.href = url.href;
+      }
+      this.busy = false;
+    }
+  }
+
+  // La categoría actual queda a la vista en la barra deslizable.
+  class GramataShelfNav extends HTMLElement {
+    connectedCallback() {
+      const list = this.querySelector('ul');
+      const current = this.querySelector('[aria-current]');
+      if (current) list.scrollLeft = current.offsetLeft - (list.clientWidth - current.offsetWidth) / 2;
+    }
+  }
+
   const define = (name, element) => customElements.get(name) || customElements.define(name, element);
   define('gramata-shelf', GramataShelf);
   define('gramata-tabs', GramataTabs);
   define('gramata-sedes', GramataSedes);
+  define('gramata-more', GramataMore);
+  define('gramata-shelf-nav', GramataShelfNav);
 
   // La portada elegida viaja hasta la ficha del producto (navegadores con View Transitions).
   let travelling;
