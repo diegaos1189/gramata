@@ -84,6 +84,7 @@
         "enable_desktop_slider": false,
         "full_width": false,
         "show_view_all": true,
+        "with_cover_only": true,
         "available_only": true,
         "show_author": true,
         "view_all_label": "Ver selección completa",
@@ -98,8 +99,7 @@
         "columns_mobile": "2",
         "swipe_on_mobile": false,
         "padding_top": 56,
-        "padding_bottom": 56,
-        "with_cover_only": true
+        "padding_bottom": 56
       }
     },
     "trust_badges": {
@@ -139,43 +139,6 @@
         "color_scheme": "scheme-1",
         "padding_top": 32,
         "padding_bottom": 32
-      }
-    },
-    "featured_collection_novedades": {
-      "type": "featured-collection",
-      "settings": {
-        "collection": "novedades",
-        "products_to_show": 12,
-        "eyebrow": "",
-        "eyebrow_size": 22,
-        "title": "Novedades",
-        "heading_size": "h2",
-        "heading_color": "",
-        "show_divider": false,
-        "accent_color": "",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
-        "columns_desktop": 5,
-        "enable_desktop_slider": true,
-        "full_width": false,
-        "show_view_all": true,
-        "available_only": true,
-        "show_author": true,
-        "view_all_label": "Ver todas las novedades",
-        "view_all_style": "solid",
-        "color_scheme": "scheme-1",
-        "image_ratio": "portrait",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": true,
-        "quick_add": "standard",
-        "columns_mobile": "2",
-        "swipe_on_mobile": true,
-        "padding_top": 56,
-        "padding_bottom": 56,
-        "with_cover_only": true
       }
     },
     "collection_list_categorias": {
@@ -233,6 +196,106 @@
         "padding_bottom": 56
       }
     },
+    "featured_collection_novedades": {
+      "type": "featured-collection",
+      "settings": {
+        "collection": "novedades",
+        "products_to_show": 12,
+        "eyebrow": "",
+        "eyebrow_size": 22,
+        "title": "Novedades",
+        "heading_size": "h2",
+        "heading_color": "",
+        "show_divider": false,
+        "accent_color": "",
+        "description": "",
+        "show_description": false,
+        "description_style": "body",
+        "columns_desktop": 5,
+        "enable_desktop_slider": true,
+        "full_width": false,
+        "show_view_all": true,
+        "with_cover_only": true,
+        "available_only": true,
+        "show_author": true,
+        "view_all_label": "Ver todas las novedades",
+        "view_all_style": "solid",
+        "color_scheme": "scheme-1",
+        "image_ratio": "portrait",
+        "image_shape": "default",
+        "show_secondary_image": true,
+        "show_vendor": false,
+        "show_rating": true,
+        "quick_add": "standard",
+        "columns_mobile": "2",
+        "swipe_on_mobile": true,
+        "padding_top": 56,
+        "padding_bottom": 56
+      }
+    },
+    "gramata_librero": {
+      "type": "gramata-librero",
+      "blocks": {
+        "op_novela": {
+          "type": "option",
+          "settings": {
+            "phrase": "una buena novela",
+            "collection": "literatura"
+          }
+        },
+        "op_ideas": {
+          "type": "option",
+          "settings": {
+            "phrase": "algo para pensar",
+            "collection": "filosofia"
+          }
+        },
+        "op_ninos": {
+          "type": "option",
+          "settings": {
+            "phrase": "un cuento con los niños",
+            "collection": "infantil"
+          }
+        },
+        "op_versos": {
+          "type": "option",
+          "settings": {
+            "phrase": "poesía, despacio",
+            "collection": "poesia"
+          }
+        },
+        "op_mente": {
+          "type": "option",
+          "settings": {
+            "phrase": "algo para entenderme",
+            "collection": "psicologia"
+          }
+        },
+        "op_mitos": {
+          "type": "option",
+          "settings": {
+            "phrase": "mitos y leyendas",
+            "collection": "mitologia"
+          }
+        }
+      },
+      "block_order": [
+        "op_novela",
+        "op_ideas",
+        "op_ninos",
+        "op_versos",
+        "op_mente",
+        "op_mitos"
+      ],
+      "settings": {
+        "heading": "Hoy quiero leer",
+        "ask_text": "¿Aún no te decides?",
+        "ask_label": "Pregúntale a un librero",
+        "whatsapp": "",
+        "whatsapp_message": "Hola, quiero que me recomienden un libro.",
+        "color_scheme": "scheme-2"
+      }
+    },
     "featured_collection_mas_vendidos": {
       "type": "featured-collection",
       "settings": {
@@ -252,6 +315,7 @@
         "enable_desktop_slider": true,
         "full_width": false,
         "show_view_all": true,
+        "with_cover_only": true,
         "available_only": true,
         "show_author": true,
         "view_all_label": "Ver todos los más vendidos",
@@ -266,9 +330,38 @@
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 56,
-        "padding_bottom": 56,
-        "with_cover_only": true
+        "padding_bottom": 56
       }
+    },
+    "gramata_duo": {
+      "type": "gramata-duo",
+      "blocks": {
+        "puerta_libreria": {
+          "type": "door",
+          "settings": {
+            "heading": "Librería",
+            "text": "Un espacio cultural para amantes de los libros, con tertulias, presentaciones y talleres.",
+            "cta": "Conoce la librería",
+            "link": "shopify://pages/libreria-grammata",
+            "tone": "burgundy"
+          }
+        },
+        "puerta_distribuidora": {
+          "type": "door",
+          "settings": {
+            "heading": "Distribuidora",
+            "text": "Venta mayorista para librerías, colegios, bibliotecas y empresas, con despachos a todo el país.",
+            "cta": "Compra al por mayor",
+            "link": "shopify://collections/distribuidora-gramata",
+            "tone": "dark"
+          }
+        }
+      },
+      "block_order": [
+        "puerta_libreria",
+        "puerta_distribuidora"
+      ],
+      "settings": {}
     },
     "featured_collection_edNJTj": {
       "type": "featured-collection",
@@ -290,6 +383,7 @@
         "enable_desktop_slider": true,
         "full_width": false,
         "show_view_all": true,
+        "with_cover_only": true,
         "available_only": true,
         "show_author": false,
         "view_all_label": "",
@@ -304,8 +398,7 @@
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 56,
-        "padding_bottom": 56,
-        "with_cover_only": true
+        "padding_bottom": 56
       }
     },
     "cinematic_banner_2": {
@@ -342,6 +435,7 @@
         "enable_desktop_slider": true,
         "full_width": false,
         "show_view_all": true,
+        "with_cover_only": true,
         "available_only": true,
         "show_author": false,
         "view_all_label": "",
@@ -356,8 +450,7 @@
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 56,
-        "padding_bottom": 56,
-        "with_cover_only": true
+        "padding_bottom": 56
       }
     },
     "featured_collection_ChGzhE": {
@@ -380,6 +473,7 @@
         "enable_desktop_slider": true,
         "full_width": false,
         "show_view_all": true,
+        "with_cover_only": true,
         "available_only": true,
         "show_author": false,
         "view_all_label": "",
@@ -394,8 +488,7 @@
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 56,
-        "padding_bottom": 56,
-        "with_cover_only": true
+        "padding_bottom": 56
       }
     },
     "cinematic_banner_8czmUr": {
@@ -432,6 +525,7 @@
         "enable_desktop_slider": true,
         "full_width": false,
         "show_view_all": true,
+        "with_cover_only": true,
         "available_only": true,
         "show_author": false,
         "view_all_label": "",
@@ -446,8 +540,97 @@
         "columns_mobile": "2",
         "swipe_on_mobile": true,
         "padding_top": 56,
-        "padding_bottom": 56,
-        "with_cover_only": true
+        "padding_bottom": 56
+      }
+    },
+    "gramata_sedes": {
+      "type": "gramata-sedes",
+      "blocks": {
+        "sede_1": {
+          "type": "sede",
+          "settings": {
+            "name": "Estadio",
+            "city": "Medellín",
+            "address": "Calle 49B #75-33",
+            "hours": "<p>Sábados de 10:00 a. m. a 4:00 p. m. Consulta por teléfono el horario entre semana y en festivos.</p>",
+            "phone": "(604) 500 5855",
+            "phone_link": "+576045005855",
+            "whatsapp": ""
+          }
+        },
+        "sede_2": {
+          "type": "sede",
+          "settings": {
+            "name": "",
+            "city": "",
+            "address": "",
+            "hours": "",
+            "phone": "",
+            "phone_link": "",
+            "whatsapp": ""
+          }
+        },
+        "sede_3": {
+          "type": "sede",
+          "settings": {
+            "name": "",
+            "city": "",
+            "address": "",
+            "hours": "",
+            "phone": "",
+            "phone_link": "",
+            "whatsapp": ""
+          }
+        },
+        "sede_4": {
+          "type": "sede",
+          "settings": {
+            "name": "",
+            "city": "",
+            "address": "",
+            "hours": "",
+            "phone": "",
+            "phone_link": "",
+            "whatsapp": ""
+          }
+        },
+        "sede_5": {
+          "type": "sede",
+          "settings": {
+            "name": "",
+            "city": "",
+            "address": "",
+            "hours": "",
+            "phone": "",
+            "phone_link": "",
+            "whatsapp": ""
+          }
+        },
+        "sede_6": {
+          "type": "sede",
+          "settings": {
+            "name": "",
+            "city": "",
+            "address": "",
+            "hours": "",
+            "phone": "",
+            "phone_link": "",
+            "whatsapp": ""
+          }
+        }
+      },
+      "block_order": [
+        "sede_1",
+        "sede_2",
+        "sede_3",
+        "sede_4",
+        "sede_5",
+        "sede_6"
+      ],
+      "settings": {
+        "heading": "Nuestras sedes",
+        "text": "",
+        "color_scheme": "scheme-1"
       }
     },
     "google_reviews": {
@@ -580,200 +763,9 @@
         "padding_top": 52,
         "padding_bottom": 52
       }
-    },
-    "gramata_hero": {
-      "type": "gramata-hero",
-      "settings": {
-        "heading": "Entra por un libro, quédate la tarde",
-        "text": "<p>Un lugar para leer sin prisa y una librería en línea que llega a toda Colombia.</p>",
-        "button_label": "Explorar los libros",
-        "button_link": "shopify://collections/libreria-online-1",
-        "link_label": "Encuentra tu sede",
-        "link_url": "",
-        "collection": "libreria-online-1",
-        "books_to_show": 11
-      }
-    },
-    "gramata_librero": {
-      "type": "gramata-librero",
-      "blocks": {
-        "op_novela": {
-          "type": "option",
-          "settings": {
-            "phrase": "una buena novela",
-            "collection": "literatura"
-          }
-        },
-        "op_ideas": {
-          "type": "option",
-          "settings": {
-            "phrase": "algo para pensar",
-            "collection": "filosofia"
-          }
-        },
-        "op_ninos": {
-          "type": "option",
-          "settings": {
-            "phrase": "un cuento con los niños",
-            "collection": "infantil"
-          }
-        },
-        "op_versos": {
-          "type": "option",
-          "settings": {
-            "phrase": "poesía, despacio",
-            "collection": "poesia"
-          }
-        },
-        "op_mente": {
-          "type": "option",
-          "settings": {
-            "phrase": "algo para entenderme",
-            "collection": "psicologia"
-          }
-        },
-        "op_mitos": {
-          "type": "option",
-          "settings": {
-            "phrase": "mitos y leyendas",
-            "collection": "mitologia"
-          }
-        }
-      },
-      "block_order": [
-        "op_novela",
-        "op_ideas",
-        "op_ninos",
-        "op_versos",
-        "op_mente",
-        "op_mitos"
-      ],
-      "settings": {
-        "heading": "Hoy quiero leer",
-        "ask_text": "¿Aún no te decides?",
-        "ask_label": "Pregúntale a un librero",
-        "whatsapp": "",
-        "whatsapp_message": "Hola, quiero que me recomienden un libro.",
-        "color_scheme": "scheme-2"
-      }
-    },
-    "gramata_duo": {
-      "type": "gramata-duo",
-      "blocks": {
-        "puerta_libreria": {
-          "type": "door",
-          "settings": {
-            "heading": "Librería",
-            "text": "Un espacio cultural para amantes de los libros, con tertulias, presentaciones y talleres.",
-            "cta": "Conoce la librería",
-            "link": "shopify://pages/libreria-grammata",
-            "tone": "burgundy"
-          }
-        },
-        "puerta_distribuidora": {
-          "type": "door",
-          "settings": {
-            "heading": "Distribuidora",
-            "text": "Venta mayorista para librerías, colegios, bibliotecas y empresas, con despachos a todo el país.",
-            "cta": "Compra al por mayor",
-            "link": "shopify://collections/distribuidora-gramata",
-            "tone": "dark"
-          }
-        }
-      },
-      "block_order": [
-        "puerta_libreria",
-        "puerta_distribuidora"
-      ],
-      "settings": {}
-    },
-    "gramata_sedes": {
-      "type": "gramata-sedes",
-      "blocks": {
-        "sede_1": {
-          "type": "sede",
-          "settings": {
-            "name": "Estadio",
-            "city": "Medellín",
-            "address": "Calle 49B #75-33",
-            "hours": "<p>Sábados de 10:00 a. m. a 4:00 p. m. Consulta por teléfono el horario entre semana y en festivos.</p>",
-            "phone": "(604) 500 5855",
-            "phone_link": "+576045005855",
-            "whatsapp": ""
-          }
-        },
-        "sede_2": {
-          "type": "sede",
-          "settings": {
-            "name": "",
-            "city": "",
-            "address": "",
-            "phone": "",
-            "phone_link": "",
-            "whatsapp": ""
-          }
-        },
-        "sede_3": {
-          "type": "sede",
-          "settings": {
-            "name": "",
-            "city": "",
-            "address": "",
-            "phone": "",
-            "phone_link": "",
-            "whatsapp": ""
-          }
-        },
-        "sede_4": {
-          "type": "sede",
-          "settings": {
-            "name": "",
-            "city": "",
-            "address": "",
-            "phone": "",
-            "phone_link": "",
-            "whatsapp": ""
-          }
-        },
-        "sede_5": {
-          "type": "sede",
-          "settings": {
-            "name": "",
-            "city": "",
-            "address": "",
-            "phone": "",
-            "phone_link": "",
-            "whatsapp": ""
-          }
-        },
-        "sede_6": {
-          "type": "sede",
-          "settings": {
-            "name": "",
-            "city": "",
-            "address": "",
-            "phone": "",
-            "phone_link": "",
-            "whatsapp": ""
-          }
-        }
-      },
-      "block_order": [
-        "sede_1",
-        "sede_2",
-        "sede_3",
-        "sede_4",
-        "sede_5",
-        "sede_6"
-      ],
-      "settings": {
-        "heading": "Nuestras sedes",
-        "color_scheme": "scheme-1"
-      }
     }
   },
   "order": [
-    "gramata_hero",
     "hero_particles",
     "cinematic_hero",
     "featured_collection",
