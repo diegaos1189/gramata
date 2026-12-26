@@ -1,0 +1,38 @@
+{% comment %}
+  Fields of the "notify me when back in stock" form.
+  Accepts:
+  - uid: {String} Unique suffix for the field ids (required)
+  - native: {Boolean} true when posted through Shopify's contact form
+  - name, phone, email: {String} Values to keep after an error
+{% endcomment %}
+{%- liquid
+  assign name_attr = 'name'
+  assign phone_attr = 'phone'
+  assign email_attr = 'email'
+  assign consent_attr = 'consent'
+  if native
+    assign name_attr = 'contact[name]'
+    assign phone_attr = 'contact[phone]'
+    assign email_attr = 'contact[email]'
+    assign consent_attr = 'contact[Autoriza datos]'
+  endif
+-%}
+<div class="restock-notify__field">
+  <label for="RestockName-{{ uid }}">{{ 'products.product.restock_notify.name_placeholder' | t }}</label>
+  <input type="text" id="RestockName-{{ uid }}" name="{{ name_attr }}" value="{{ name | escape }}" autocomplete="name" required>
+</div>
+<div class="restock-notify__field restock-notify__field--half">
+  <label for="RestockPhone-{{ uid }}">{{ 'products.product.restock_notify.phone_placeholder' | t }}</label>
+  <input type="tel" id="RestockPhone-{{ uid }}" name="{{ phone_attr }}" value="{{ phone | escape }}" autocomplete="tel" required>
+</div>
+<div class="restock-notify__field restock-notify__field--half">
+  <label for="RestockEmail-{{ uid }}">{{ 'newsletter.label' | t }}</label>
+  <input type="email" id="RestockEmail-{{ uid }}" name="{{ email_attr }}" value="{{ email | escape }}" placeholder="{{ 'products.product.restock_notify.placeholder' | t }}" autocomplete="email" required>
+</div>
+<label class="restock-notify__consent">
+  <input type="checkbox" name="{{ consent_attr }}" value="Sí" required>
+  <span>{{ 'products.product.restock_notify.consent_html' | t }}</span>
+</label>
+<button type="submit" class="button restock-notify__button">
+  {{ 'products.product.restock_notify.button' | t }}
+</button>

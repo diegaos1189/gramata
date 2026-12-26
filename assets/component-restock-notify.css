@@ -1,36 +1,119 @@
+/* En un libro agotado, el aviso reemplaza la cantidad y el botón de compra. */
+.product__info-container:has(.restock-notify) :is(.product-form__quantity, .product__inventory, product-form) {
+  display: none;
+}
+
+.product__info-container:has(.restock-notify) .price__badge-sold-out {
+  margin-left: 1rem;
+}
+
 .restock-notify {
   display: block;
-  margin-top: 1.6rem;
-  padding: 1.6rem;
-  border: 1px solid rgba(var(--color-foreground), 0.15);
-  border-radius: var(--inputs-radius, 8px);
-  background: rgba(var(--color-foreground), 0.03);
+  margin-top: 2rem;
+  padding: clamp(2rem, 4vw, 2.8rem);
+  border-top: 0.3rem solid var(--gr-burgundy, #973a43);
+  border-radius: 0 0 0.4rem 0.4rem;
+  background: #f6f2f1;
+}
+
+.restock-notify [hidden] {
+  display: none;
 }
 
 .restock-notify__heading {
-  font-weight: 600;
-  margin: 0 0 0.4rem;
+  margin: 0 0 0.6rem;
+  font-size: 2.4rem;
+  line-height: 1.15;
 }
 
 .restock-notify__text {
-  font-size: 1.3rem;
-  opacity: 0.75;
-  margin: 0 0 1.2rem;
+  grid-column: 1 / -1;
+  margin: 0;
+  font-size: 1.5rem;
+  color: rgba(var(--color-foreground), 0.8);
 }
 
-.restock-notify__field-wrapper {
+restock-notify .restock-notify__text {
+  margin-bottom: 1.6rem;
+}
+
+.restock-notify__form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.6rem 1.2rem;
+  scroll-margin-top: 16rem;
+}
+
+.restock-notify__field,
+.restock-notify__consent,
+.restock-notify__button,
+.restock-notify__status {
+  grid-column: 1 / -1;
+}
+
+.restock-notify__field--half {
+  grid-column: span 1;
+}
+
+.restock-notify__field label {
+  display: block;
+  margin-bottom: 0.6rem;
+  font-size: 1.4rem;
+  font-weight: 600;
+  color: rgb(var(--color-foreground));
+}
+
+.restock-notify__field input {
+  box-sizing: border-box;
+  width: 100%;
+  height: 4.8rem;
+  padding: 0 1.4rem;
+  border: 0.1rem solid rgba(var(--color-foreground), 0.35);
+  border-radius: 0.4rem;
+  background: #fff;
+  color: rgb(var(--color-foreground));
+  font-family: inherit;
+  font-size: 1.6rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.restock-notify__field input::placeholder {
+  color: rgba(var(--color-foreground), 0.6);
+}
+
+.restock-notify__field input:hover {
+  border-color: rgba(var(--color-foreground), 0.6);
+}
+
+.restock-notify__field input:focus {
+  outline: 0;
+  border-color: var(--gr-burgundy, #973a43);
+  box-shadow: 0 0 0 0.1rem var(--gr-burgundy, #973a43);
+}
+
+.restock-notify__consent {
   display: flex;
-  gap: 0.8rem;
   align-items: flex-start;
-  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 1.4rem;
+  line-height: 1.5;
+  cursor: pointer;
 }
 
-.restock-notify__field-wrapper .field {
-  flex: 1 1 20rem;
+.restock-notify__consent input {
+  flex: none;
+  width: 1.8rem;
+  height: 1.8rem;
+  margin: 0.1rem 0 0;
+  accent-color: var(--gr-burgundy, #973a43);
 }
 
-.restock-notify__button {
-  flex: 0 0 auto;
+.restock-notify__consent a {
+  color: var(--gr-burgundy, #973a43);
+}
+
+.restock-notify__button.button {
+  width: 100%;
 }
 
 .restock-notify__honeypot {
@@ -41,25 +124,38 @@
   opacity: 0;
 }
 
-.restock-notify__consent {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.6rem;
-  margin-top: 1.2rem;
-  font-size: 1.2rem;
-  opacity: 0.8;
-  cursor: pointer;
-}
-
-.restock-notify__consent input {
-  margin-top: 0.2rem;
-}
-
 .restock-notify__status {
-  margin-top: 1rem;
-  font-size: 1.3rem;
+  margin: 0;
+  font-size: 1.5rem;
+  line-height: 1.5;
+}
+
+.restock-notify__status--done {
+  display: flex;
+  gap: 1.2rem;
+  align-items: flex-start;
+}
+
+.restock-notify__status--done .svg-wrapper {
+  flex: none;
+  width: 2.8rem;
+  height: 2.8rem;
+  border-radius: 50%;
+  background: #2f7e50;
+  color: #fff;
+}
+
+.restock-notify__status--done svg {
+  width: 1.3rem;
+  height: 1.3rem;
 }
 
 .restock-notify__status[data-error] {
-  color: rgb(var(--color-error, 185, 20, 20));
+  color: #b91414;
+}
+
+@media screen and (max-width: 549px) {
+  .restock-notify__field--half {
+    grid-column: 1 / -1;
+  }
 }
