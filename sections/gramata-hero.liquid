@@ -1,0 +1,92 @@
+{%- comment -%}
+  Portada: estante vivo. Los libros descansan de perfil y se giran al pasar
+  el cursor, al enfocarlos con el teclado o al tocarlos.
+{%- endcomment -%}
+{{ 'section-gramata-hero.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign shown = 0
+  assign first_book = nil
+-%}
+
+<gramata-shelf class="gh">
+  <div class="gh__intro page-width">
+    <h2 class="gh__title">{{ section.settings.heading }}</h2>
+    <div class="gh__aside">
+      {%- if section.settings.text != blank -%}
+        <div class="gh__text">{{ section.settings.text }}</div>
+      {%- endif -%}
+      <div class="gh__actions">
+        {%- if section.settings.button_label != blank -%}
+          <a class="gh__button" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">
+            {{- section.settings.button_label | escape -}}
+          </a>
+        {%- endif -%}
+        {%- if section.settings.link_label != blank -%}
+          <a class="gh__link" href="{{ section.settings.link_url | default: '#sedes' }}">{{ section.settings.link_label | escape }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+
+  {%- if section.settings.collection != blank -%}
+    <div class="gh__stage">
+      <ul class="gh__books" role="list" aria-label="{{ section.settings.collection.title | escape }}">
+        {%- for product in section.settings.collection.products limit: 50 -%}
+          {%- if product.available and product.featured_image != blank and product.featured_image.aspect_ratio < 0.9 -%}
+            {%- if first_book == nil -%}{%- assign first_book = product -%}{%- endif -%}
+            {%- assign author = product.metafields.custom.autor_nombre.value -%}
+            <li class="gh__slot{% if shown == 0 %} is-open{% endif %}" style="--i: {{ shown }}; --ratio: {{ product.featured_image.aspect_ratio }};">
+              <a
+                class="gh__book"
+                href="{{ product.url }}"
+                data-title="{{ product.title | escape }}"
+                data-author="{{ author | escape }}"
+                data-price="{{ product.price | money | strip_html | escape }}"
+              >
+                <span class="gh__spine" aria-hidden="true" style="background-image: url('{{ product.featured_image | image_url: width: 400 }}');"></span>
+                {{
+                  product.featured_image
+                  | image_url: width: 600
+                  | image_tag: widths: '200, 300, 400, 600', sizes: '220px', alt: product.title, class: 'gh__cover', loading: 'eager'
+                }}
+              </a>
+            </li>
+            {%- assign shown = shown | plus: 1 -%}
+            {%- if shown >= section.settings.books_to_show -%}{%- break -%}{%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+
+    {%- if first_book -%}
+      <div class="gh__info page-width">
+        <p class="gh__info-text">
+          <span class="gh__info-title" data-gh-title>{{ first_book.title | escape }}</span>
+          <span class="gh__info-author" data-gh-author>{{ first_book.metafields.custom.autor_nombre.value | escape }}</span>
+        </p>
+        <span class="gh__info-price" data-gh-price>{{ first_book.price | money | strip_html }}</span>
+        <a class="gh__link" href="{{ first_book.url }}" data-gh-link>Ver este libro</a>
+      </div>
+    {%- endif -%}
+  {%- endif -%}
+</gramata-shelf>
+
+{% schema %}
+{
+  "name": "Portada: estante vivo",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Título", "default": "Entra por un libro, quédate la tarde" },
+    { "type": "richtext", "id": "text", "label": "Texto" },
+    { "type": "text", "id": "button_label", "label": "Texto del botón", "default": "Explorar los libros" },
+    { "type": "url", "id": "button_link", "label": "Enlace del botón" },
+    { "type": "text", "id": "link_label", "label": "Texto del enlace secundario", "default": "Encuentra tu sede" },
+    { "type": "url", "id": "link_url", "label": "Enlace secundario", "info": "Vacío: baja a la sección de sedes." },
+    { "type": "collection", "id": "collection", "label": "Colección del estante", "info": "Solo se muestran libros disponibles y con portada vertical." },
+    { "type": "range", "id": "books_to_show", "min": 5, "max": 14, "step": 1, "default": 12, "label": "Libros en el estante" }
+  ],
+  "presets": [{ "name": "Portada: estante vivo" }]
+}
+{% endschema %}

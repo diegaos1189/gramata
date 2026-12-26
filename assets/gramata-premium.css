@@ -1,0 +1,402 @@
+/* Capa visual premium de Grámmata. Se carga después de los estilos base. */
+:root {
+  --gr-wine: #2a0f14;
+  --gr-burgundy: #973a43;
+  --gr-gold: #d9b67c;
+  --gr-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Transiciones entre páginas ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.28s;
+  }
+
+  ::view-transition-group(gramata-cover) {
+    animation-duration: 0.5s;
+    animation-timing-function: var(--gr-ease);
+  }
+
+  .product__media-list > .product__media-item:first-child .product__media > img {
+    view-transition-name: gramata-cover;
+  }
+}
+
+/* ---------- Tipografía ---------- */
+body {
+  letter-spacing: 0.01em;
+}
+
+h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5 {
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* ---------- Botones ---------- */
+.button,
+.shopify-challenge__button,
+.customer button {
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+/* ---------- Encabezado ---------- */
+.section-header .header .header__inline-menu > .list-menu--inline > li .header__menu-item.header__menu-item {
+  font-size: 1.5rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media screen and (min-width: 990px) {
+  .header-wrapper {
+    position: relative;
+  }
+
+  /* El buscador comparte fila con el logo en vez de ocupar una propia. */
+  .header-wrapper:has(.header__search-bar) .header--top-center > .header__search,
+  .header-wrapper:has(.header__search-bar) .header--top-center > details-modal.header__search,
+  .header-wrapper:has(.header__search-bar) .header__icons .header__search {
+    visibility: hidden;
+  }
+
+  .header-wrapper:has(.header--top-center) .header__search-bar {
+    position: absolute;
+    top: 2.2rem;
+    left: 50%;
+    width: 100%;
+    max-width: var(--page-width);
+    padding: 0;
+    border: 0;
+    background: none;
+    transform: translateX(-50%);
+    pointer-events: none;
+  }
+
+  .header-wrapper:has(.header--top-center) .header__search-bar .page-width {
+    justify-content: flex-start;
+    padding-inline: 5rem;
+  }
+
+  .header-wrapper:has(.header--top-center) .search-bar__content {
+    width: 30rem;
+    max-width: 28vw;
+    margin: 0;
+    pointer-events: auto;
+  }
+
+  .header-wrapper:has(.header--top-center) .header__search-bar .predictive-search {
+    width: 48rem;
+  }
+}
+
+/* ---------- Estantes de productos ---------- */
+.featured-collection--premium.collection {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.featured-collection--premium.collection > .page-width,
+.featured-collection--premium.collection > .collection__view-all {
+  width: 100%;
+}
+
+.featured-collection--premium .collection__title.title-wrapper {
+  text-align: left;
+  margin-bottom: clamp(2.4rem, 3vw, 4rem);
+}
+
+.featured-collection--premium .collection__title .title {
+  font-size: clamp(3rem, 3.4vw, 4.6rem);
+  line-height: 1.05;
+}
+
+.featured-collection--book-covers.collection > slider-component.page-width-desktop {
+  max-width: var(--page-width);
+}
+
+.featured-collection--premium.collection .collection__view-all {
+  max-width: var(--page-width);
+  margin: 2.4rem auto 0;
+  padding: 0 1.5rem;
+  text-align: left;
+}
+
+.featured-collection--premium.collection .collection__view-all .button {
+  min-width: 0;
+  min-height: 0;
+  padding: 0.6rem 0;
+  background: none;
+  color: var(--gr-burgundy);
+  font-size: 1.6rem;
+  text-decoration: underline;
+  text-underline-offset: 0.5rem;
+}
+
+.featured-collection--premium.collection .collection__view-all .button::before,
+.featured-collection--premium.collection .collection__view-all .button::after {
+  content: none;
+}
+
+@media screen and (min-width: 750px) {
+  .featured-collection--premium.collection .collection__title {
+    grid-area: 1 / 1;
+    padding-right: 32rem;
+  }
+
+  .featured-collection--premium.collection .collection__view-all {
+    grid-area: 1 / 1;
+    align-self: end;
+    justify-self: center;
+    margin: 0 auto clamp(3.6rem, 4vw, 5.2rem);
+    padding: 0 5rem;
+    text-align: right;
+    pointer-events: none;
+  }
+
+  .featured-collection--premium.collection .collection__view-all .button {
+    pointer-events: auto;
+  }
+}
+
+/* ---------- Tarjeta de libro ---------- */
+.product-card-wrapper .card.card--standard > .card__inner {
+  border-radius: 4px;
+  background: #f6f2f1;
+  box-shadow: none;
+}
+
+.product-card-wrapper .card.card--standard > .card__inner::after {
+  box-shadow: none;
+}
+
+.product-card-wrapper .card.card--media .card__media .media > img {
+  filter: drop-shadow(0 0.6rem 0.9rem rgb(42 15 20 / 20%));
+}
+
+.product-card-wrapper .card--text .card__inner .card__heading {
+  font-family: var(--font-heading-family);
+  font-size: 2.2rem;
+  line-height: 1.2;
+}
+
+/* Sin portada, el aviso de existencias ya aparece sobre la tarjeta. */
+.product-card-wrapper .card.card--text:not(.card--horizontal) > .card__content > .card__badge {
+  display: none;
+}
+
+.product-card-wrapper .badge--low-stock {
+  border: 0;
+  background: #fff;
+  color: var(--gr-burgundy);
+  font-weight: 600;
+}
+
+.product-card-wrapper.product-card-wrapper .card.card--standard > .card__content > .card__information {
+  padding-inline: 0;
+}
+
+.product-card-wrapper .card.card--standard .card__information .price .price-item {
+  margin-right: 0.8rem;
+  letter-spacing: 0;
+}
+
+.product-card-wrapper .price {
+  color: rgb(var(--color-foreground));
+  font-weight: 600;
+}
+
+.product-card-wrapper .quick-add {
+  margin-top: 1.2rem;
+}
+
+.product-card-wrapper .quick-add__submit.button {
+  --color-button: 151, 58, 67;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px rgb(151 58 67 / 55%);
+  color: var(--gr-burgundy);
+}
+
+.product-card-wrapper .quick-add__submit.button::before,
+.product-card-wrapper .quick-add__submit.button::after {
+  box-shadow: none;
+}
+
+.product-card-wrapper .quick-add__submit.button:is(:hover, :focus-visible):not([disabled]) {
+  background: var(--gr-burgundy);
+  color: #fff;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .product-card-wrapper .quick-add__submit.button {
+    transition: background-color 0.25s ease, color 0.25s ease;
+  }
+
+  .product-card-wrapper .card__media .media.media > img {
+    transform-origin: left center;
+    transition: transform 0.6s var(--gr-ease), opacity 0.4s ease;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .product-card-wrapper:hover .card .card__media .media.media > img {
+    transform: perspective(90rem) translateY(-0.6rem) rotateY(-14deg);
+  }
+}
+
+/* ---------- Categorías: el panel señalado se ensancha ---------- */
+.collection-editorial .collection-editorial__inner {
+  width: 100%;
+  max-width: var(--page-width);
+  padding-inline: 1.5rem;
+}
+
+.collection-editorial .collection-editorial__heading {
+  font-family: var(--font-heading-family);
+  font-size: clamp(3rem, 3.4vw, 4.6rem);
+  font-weight: var(--font-heading-weight);
+  letter-spacing: -0.01em;
+}
+
+.collection-editorial .collection-editorial__label {
+  font-family: var(--font-heading-family);
+  font-size: clamp(2rem, 2vw, 2.8rem);
+  font-weight: var(--font-heading-weight);
+}
+
+.collection-editorial .collection-editorial__card {
+  border-radius: 4px;
+}
+
+@media screen and (min-width: 750px) {
+  .collection-editorial .collection-editorial__inner {
+    padding-inline: 5rem;
+  }
+}
+
+@media screen and (min-width: 990px) and (hover: hover) {
+  .collection-editorial .collection-editorial__grid {
+    display: flex;
+  }
+
+  .collection-editorial .collection-editorial__grid > li {
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .collection-editorial .collection-editorial__grid > li:is(:hover, :focus-within) {
+    flex-grow: 1.9;
+  }
+
+  .collection-editorial .collection-editorial__card {
+    aspect-ratio: auto;
+    height: clamp(36rem, 34vw, 50rem);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .collection-editorial .collection-editorial__grid > li {
+    transition: flex-grow 0.7s var(--gr-ease);
+  }
+}
+
+/* ---------- Reseñas: carrusel deslizable ---------- */
+.google-reviews .google-reviews__list {
+  display: flex;
+  gap: 0;
+  overflow-x: auto;
+  padding-bottom: 1.6rem;
+  scroll-snap-type: x proximity;
+  scrollbar-color: var(--gr-burgundy) transparent;
+  scrollbar-width: thin;
+}
+
+.google-reviews .google-reviews__card {
+  flex: 0 0 min(38rem, 82vw);
+  padding: 0.4rem 3.2rem;
+  border: 0;
+  border-left: 1px solid rgba(var(--color-foreground), 0.16);
+  border-radius: 0;
+  scroll-snap-align: start;
+}
+
+.google-reviews .google-reviews__card:not(:has(.google-reviews__text)) {
+  display: none;
+}
+
+.google-reviews .google-reviews__text {
+  color: rgb(var(--color-foreground));
+  font-family: var(--font-heading-family);
+  font-size: 2.2rem;
+  line-height: 1.35;
+}
+
+/* ---------- Pie de página ---------- */
+.footer-brutal.footer-brutal {
+  padding-top: clamp(5.6rem, 7vw, 9.6rem);
+}
+
+.footer-brutal .footer-brutal__card .footer-brutal__card-inner,
+.footer-brutal .footer-brutal__card:hover .footer-brutal__card-inner {
+  padding: 0;
+  border: 0;
+  background: none;
+  box-shadow: none;
+  transform: none;
+}
+
+.footer-brutal .footer-brutal__grid {
+  gap: 4.8rem;
+}
+
+.footer-brutal .footer-brutal__logo {
+  max-width: 19rem;
+  filter: brightness(0) invert(1);
+}
+
+.footer-brutal .footer-brutal__heading {
+  font-size: 2.2rem;
+  font-weight: var(--font-heading-weight);
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.footer-brutal .footer-brutal__social .list-social__link:hover {
+  transform: none;
+  background: var(--gr-burgundy);
+}
+
+/* El banner de campaña no debe ensanchar la página en móviles. */
+.hp .hp__stage {
+  max-width: 100%;
+}
+
+.google-reviews .rating .rating-star {
+  --color-rating-star: var(--gr-burgundy);
+}
+
+/* La portada y las dos puertas van a sangre: sin franja blanca debajo. */
+.shopify-section:has(> .gh) + .section {
+  margin-top: 0;
+}
+
+@media screen and (min-width: 990px) {
+  .featured-collection--premium {
+    --desktop-margin-left-first-item: max(5rem, calc((100vw - var(--page-width) + 10rem) / 2));
+  }
+}
+
+.footer-brutal .footer-brutal__social {
+  justify-content: flex-start;
+}
+
+.footer-brutal .newsletter-form,
+.footer-brutal .newsletter-form__field-wrapper {
+  align-items: stretch;
+  max-width: 36rem;
+  margin: 0;
+}

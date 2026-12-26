@@ -61,6 +61,15 @@
     assign products_to_display = featured_products.size
   endif
 
+  if section.settings.with_cover_only and section.settings.collection != blank
+    assign products_to_display = 0
+    for product in featured_products
+      if product.featured_media != blank
+        assign products_to_display = products_to_display | plus: 1
+      endif
+    endfor
+  endif
+
   if products_to_display > section.settings.products_to_show
     assign products_to_display = section.settings.products_to_show
     assign more_in_collection = true
@@ -150,16 +159,24 @@
 
         {%- if featured_products.size > 0 -%}
           {% assign lazy_load = false %}
-            {%- for product in featured_products limit: section.settings.products_to_show -%}
-              {% if lazy_load == false and forloop.index > max_columns_to_show %}
+          {%- assign slide_index = 0 -%}
+            {%- for product in featured_products -%}
+              {%- if section.settings.with_cover_only and product.featured_media == blank -%}
+                {%- continue -%}
+              {%- endif -%}
+              {%- assign slide_index = slide_index | plus: 1 -%}
+              {%- if slide_index > section.settings.products_to_show -%}
+                {%- break -%}
+              {%- endif -%}
+              {% if lazy_load == false and slide_index > max_columns_to_show %}
                 {% assign lazy_load = true %}
               {% endif %}
               <li
-                id="Slide-{{ section.id }}-{{ forloop.index }}"
+                id="Slide-{{ section.id }}-{{ slide_index }}"
                 class="grid__item{% if show_mobile_slider or show_desktop_slider %} slider__slide{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}"
                 {% if settings.animations_reveal_on_scroll %}
                   data-cascade
-                  style="--animation-order: {{ forloop.index }};"
+                  style="--animation-order: {{ slide_index }};"
                 {% endif %}
               >
                 {% render 'card-product',
@@ -421,6 +438,12 @@
       "default": true,
       "label": "t:sections.featured-collection.settings.show_view_all.label",
       "info": "t:sections.featured-collection.settings.show_view_all.info"
+    },
+    {
+      "type": "checkbox",
+      "id": "with_cover_only",
+      "default": false,
+      "label": "Mostrar solo libros con portada"
     },
     {
       "type": "checkbox",

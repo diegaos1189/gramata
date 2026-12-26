@@ -1,0 +1,107 @@
+{%- comment -%}
+  "Hoy quiero leer…": el visitante elige un ánimo y cambian los libros.
+{%- endcomment -%}
+{{ 'section-gramata-librero.css' | asset_url | stylesheet_tag }}
+
+<gramata-tabs class="gl color-{{ section.settings.color_scheme }} gradient">
+  <div class="gl__inner page-width">
+    <div class="gl__choose">
+      <h2 class="gl__title" id="GlTitle-{{ section.id }}">{{ section.settings.heading | escape }}</h2>
+      <div class="gl__options" role="tablist" aria-labelledby="GlTitle-{{ section.id }}">
+        {%- for block in section.blocks -%}
+          <button
+            type="button"
+            class="gl__option"
+            role="tab"
+            id="GlTab-{{ block.id }}"
+            aria-controls="GlPanel-{{ block.id }}"
+            aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+            {% unless forloop.first %}tabindex="-1"{% endunless %}
+            {{ block.shopify_attributes }}
+          >
+            {{- block.settings.phrase | escape -}}
+          </button>
+        {%- endfor -%}
+      </div>
+      {%- if section.settings.whatsapp != blank -%}
+        <p class="gl__ask">
+          {{ section.settings.ask_text | escape }}
+          <a
+            href="https://wa.me/{{ section.settings.whatsapp | remove: ' ' | remove: '+' | remove: '-' }}?text={{ section.settings.whatsapp_message | url_encode }}"
+            target="_blank"
+            rel="noopener"
+          >
+            {{- section.settings.ask_label | escape -}}
+          </a>
+        </p>
+      {%- endif -%}
+    </div>
+
+    <div class="gl__panels">
+      {%- for block in section.blocks -%}
+        {%- assign collection = block.settings.collection -%}
+        {%- assign shown = 0 -%}
+        <div
+          class="gl__panel"
+          role="tabpanel"
+          id="GlPanel-{{ block.id }}"
+          aria-labelledby="GlTab-{{ block.id }}"
+          {% unless forloop.first %}hidden{% endunless %}
+        >
+          <ul class="gl__books" role="list">
+            {%- for product in collection.products limit: 50 -%}
+              {%- if product.available and product.featured_image != blank -%}
+                <li style="--i: {{ shown }};">
+                  <a class="gl__book" href="{{ product.url }}">
+                    <span class="gl__cover">
+                      {{
+                        product.featured_image
+                        | image_url: width: 600
+                        | image_tag: widths: '180, 300, 450, 600', sizes: '(min-width: 990px) 230px, 44vw', alt: '', loading: 'lazy'
+                      }}
+                    </span>
+                    <span class="gl__name">{{ product.title | escape }}</span>
+                    <span class="gl__price">{{ product.price | money }}</span>
+                  </a>
+                </li>
+                {%- assign shown = shown | plus: 1 -%}
+                {%- if shown == 3 -%}{%- break -%}{%- endif -%}
+              {%- endif -%}
+            {%- endfor -%}
+          </ul>
+          {%- if collection != blank -%}
+            <a class="gl__all" href="{{ collection.url }}">Ver todo en {{ collection.title | escape }}</a>
+          {%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</gramata-tabs>
+
+{% schema %}
+{
+  "name": "Hoy quiero leer",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Título", "default": "Hoy quiero leer" },
+    { "type": "text", "id": "ask_text", "label": "Texto de ayuda", "default": "¿Aún no te decides?" },
+    { "type": "text", "id": "ask_label", "label": "Texto del enlace de WhatsApp", "default": "Pregúntale a un librero" },
+    { "type": "text", "id": "whatsapp", "label": "WhatsApp (con indicativo)", "info": "Ej: 573001234567. Vacío: se oculta." },
+    { "type": "text", "id": "whatsapp_message", "label": "Mensaje inicial", "default": "Hola, quiero que me recomienden un libro." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Esquema de color", "default": "scheme-2" }
+  ],
+  "blocks": [
+    {
+      "type": "option",
+      "name": "Opción",
+      "settings": [
+        { "type": "text", "id": "phrase", "label": "Frase", "default": "una buena novela" },
+        { "type": "collection", "id": "collection", "label": "Colección" }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [{ "name": "Hoy quiero leer", "blocks": [{ "type": "option" }] }]
+}
+{% endschema %}

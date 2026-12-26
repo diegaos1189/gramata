@@ -1,0 +1,108 @@
+{%- comment -%}
+  Directorio de sedes con mapa. Una sede sin dirección no se publica:
+  solo aparece como aviso dentro del editor de temas.
+{%- endcomment -%}
+{{ 'section-gramata-sedes.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign first_map = ''
+  assign published = 0
+  for block in section.blocks
+    if block.settings.name != blank and block.settings.address != blank
+      assign published = published | plus: 1
+      if first_map == ''
+        assign first_map = 'Librería Grámmata, ' | append: block.settings.address | append: ', ' | append: block.settings.city
+      endif
+    endif
+  endfor
+-%}
+
+{%- if published > 0 or request.design_mode -%}
+  <gramata-sedes class="gs color-{{ section.settings.color_scheme }} gradient" id="sedes">
+    <div class="gs__inner page-width">
+      <div class="gs__list">
+        <h2 class="gs__title h1">{{ section.settings.heading | escape }}</h2>
+        {%- if section.settings.text != blank -%}
+          <div class="gs__text rte">{{ section.settings.text }}</div>
+        {%- endif -%}
+
+        {%- assign position = 0 -%}
+        {%- for block in section.blocks -%}
+          {%- if block.settings.name != blank and block.settings.address != blank -%}
+            {%- assign query = 'Librería Grámmata, ' | append: block.settings.address | append: ', ' | append: block.settings.city -%}
+            <details
+              class="gs__sede"
+              data-map="{{ query | url_encode }}"
+              {% if position == 0 %}open{% endif %}
+              {{ block.shopify_attributes }}
+            >
+              <summary>
+                <span class="gs__name">{{ block.settings.name | escape }}</span>
+                <span class="gs__city">{{ block.settings.city | escape }}</span>
+              </summary>
+              <div class="gs__detail">
+                <p>{{ block.settings.address | escape }}</p>
+                {%- if block.settings.hours != blank -%}
+                  <div class="gs__hours">{{ block.settings.hours }}</div>
+                {%- endif -%}
+                <p class="gs__actions">
+                  <a href="https://www.google.com/maps/dir/?api=1&destination={{ query | url_encode }}" target="_blank" rel="noopener">Cómo llegar</a>
+                  {%- if block.settings.phone != blank -%}
+                    <a href="tel:{{ block.settings.phone_link | default: block.settings.phone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' }}">Llamar al {{ block.settings.phone | escape }}</a>
+                  {%- endif -%}
+                  {%- if block.settings.whatsapp != blank -%}
+                    <a href="https://wa.me/{{ block.settings.whatsapp | remove: ' ' | remove: '+' | remove: '-' }}" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+                  {%- endif -%}
+                </p>
+              </div>
+            </details>
+            {%- assign position = position | plus: 1 -%}
+          {%- elsif request.design_mode -%}
+            <p class="gs__pending" {{ block.shopify_attributes }}>Completa el nombre y la dirección de esta sede para publicarla.</p>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+
+      {%- if first_map != '' -%}
+        <div class="gs__map">
+          <iframe
+            title="Mapa de la sede seleccionada"
+            src="https://www.google.com/maps?q={{ first_map | url_encode }}&z=16&hl=es&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      {%- endif -%}
+    </div>
+  </gramata-sedes>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Sedes",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Título", "default": "Nuestras sedes" },
+    { "type": "richtext", "id": "text", "label": "Texto" },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Esquema de color", "default": "scheme-1" }
+  ],
+  "blocks": [
+    {
+      "type": "sede",
+      "name": "Sede",
+      "settings": [
+        { "type": "text", "id": "name", "label": "Nombre", "info": "Ej: Estadio" },
+        { "type": "text", "id": "city", "label": "Ciudad", "default": "Medellín" },
+        { "type": "text", "id": "address", "label": "Dirección" },
+        { "type": "richtext", "id": "hours", "label": "Horario" },
+        { "type": "text", "id": "phone", "label": "Teléfono" },
+        { "type": "text", "id": "phone_link", "label": "Teléfono para marcar", "info": "Con indicativo. Ej: +576045005855" },
+        { "type": "text", "id": "whatsapp", "label": "WhatsApp (con indicativo)" }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [{ "name": "Sedes", "blocks": [{ "type": "sede" }] }]
+}
+{% endschema %}

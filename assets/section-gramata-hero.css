@@ -1,0 +1,231 @@
+.gh {
+  --gh-h: clamp(21rem, 32vh, 30rem);
+  --gh-depth: 3.4rem;
+  --gh-angle: 64deg;
+  display: block;
+  overflow: hidden;
+  padding: clamp(3.2rem, 5vw, 6.4rem) 0 2.4rem;
+  background: radial-gradient(90% 80% at 50% 62%, #5a1f28 0%, var(--gr-wine) 70%);
+  color: #fff;
+}
+
+.gh__intro {
+  display: grid;
+  gap: 2.4rem;
+}
+
+.gh__title {
+  margin: 0;
+  max-width: 13em;
+  color: #fff;
+  font-size: clamp(3.8rem, 5.4vw, 7.6rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.gh__text,
+.gh__text p {
+  margin: 0;
+  max-width: 44ch;
+  color: rgb(255 255 255 / 82%);
+  font-size: 1.7rem;
+  line-height: 1.55;
+}
+
+.gh__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.2rem 2.8rem;
+  margin-top: 2.4rem;
+}
+
+.gh__button {
+  padding: 1.4rem 2.6rem;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--gr-wine);
+  font-size: 1.6rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.gh__button:hover {
+  background: var(--gr-gold);
+}
+
+.gh__link {
+  padding: 0.8rem 0;
+  color: #fff;
+  font-size: 1.6rem;
+  text-decoration: underline;
+  text-decoration-color: var(--gr-gold);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.5rem;
+  transition: text-underline-offset 0.25s ease;
+}
+
+.gh__link:hover {
+  text-underline-offset: 0.8rem;
+}
+
+.gh :is(a):focus-visible {
+  outline: 2px solid var(--gr-gold);
+  outline-offset: 4px;
+  box-shadow: none;
+}
+
+/* ---------- Estante ---------- */
+.gh__stage {
+  position: relative;
+  margin-top: clamp(2.4rem, 4vw, 4.8rem);
+  border-bottom: 1px solid rgb(255 255 255 / 28%);
+}
+
+.gh__books {
+  display: flex;
+  align-items: flex-end;
+  justify-content: safe center;
+  margin: 0;
+  padding: 2.4rem 3rem 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+  list-style: none;
+}
+
+.gh__books::-webkit-scrollbar {
+  display: none;
+}
+
+.gh__slot {
+  --w: calc(var(--gh-h) * var(--ratio));
+  --size: calc(var(--w) * 0.44 + var(--gh-depth) * 0.6);
+  flex: 0 0 auto;
+  width: var(--size);
+  height: var(--gh-h);
+}
+
+.gh__slot.is-open {
+  --size: calc(var(--w) + var(--gh-depth) + 2.8rem);
+}
+
+.gh__book {
+  position: relative;
+  display: block;
+  width: var(--w);
+  height: 100%;
+  margin-left: calc(var(--gh-depth) * 0.9);
+  transform: perspective(140rem) rotateY(var(--gh-angle));
+  transform-origin: left center;
+  transform-style: preserve-3d;
+}
+
+.gh__slot.is-open .gh__book {
+  transform: perspective(140rem) rotateY(14deg);
+}
+
+.gh .gh__cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0 2px 2px 0;
+  backface-visibility: hidden;
+}
+
+.gh__spine {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--gh-depth);
+  height: 100%;
+  background-position: left center;
+  background-size: 900% 100%;
+  box-shadow: inset 0 0 0 10rem rgb(0 0 0 / 22%);
+  transform: rotateY(90deg);
+  transform-origin: left center;
+}
+
+/* ---------- Ficha del libro abierto ---------- */
+.gh__info {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 2.8rem;
+  min-height: 6rem;
+  padding-top: 1.6rem;
+}
+
+.gh__info-text {
+  flex: 1 1 28rem;
+  margin: 0;
+  color: #fff;
+}
+
+.gh__info-title {
+  margin-right: 1.2rem;
+  font-family: var(--font-heading-family);
+  font-size: 2.2rem;
+  line-height: 1.2;
+}
+
+.gh__info-author {
+  color: rgb(255 255 255 / 72%);
+  font-size: 1.5rem;
+}
+
+.gh__info-price {
+  font-size: 1.7rem;
+  font-variant-numeric: tabular-nums;
+}
+
+@media screen and (min-width: 990px) {
+  .gh__intro {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+    align-items: end;
+    gap: 6rem;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .gh {
+    --gh-h: 22rem;
+  }
+
+  .gh__books {
+    padding-inline: 1.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gh__slot {
+    transition: width 0.7s var(--gr-ease);
+    animation: gh-in 0.9s var(--gr-ease) backwards;
+    animation-delay: calc(var(--i) * 45ms);
+  }
+
+  .gh__book {
+    transition: transform 0.7s var(--gr-ease);
+  }
+
+  .gh__info.is-changing > * {
+    animation: gh-text 0.45s ease;
+  }
+
+  @keyframes gh-in {
+    from {
+      opacity: 0;
+      transform: translateX(8rem);
+    }
+  }
+
+  @keyframes gh-text {
+    from {
+      opacity: 0;
+      transform: translateY(0.6rem);
+    }
+  }
+}
