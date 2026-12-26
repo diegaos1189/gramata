@@ -14,64 +14,14 @@
     data-webhook-url="{{ settings.restock_webhook_url }}"
     data-product-id="{{ product.id }}"
   >
-    <p class="restock-notify__heading">{{ 'products.product.restock_notify.heading' | t }}</p>
+    <h2 class="restock-notify__heading">{{ 'products.product.restock_notify.heading' | t }}</h2>
     <p class="restock-notify__text">{{ 'products.product.restock_notify.text' | t }}</p>
 
     <form class="restock-notify__form" data-restock-form>
-      <div class="restock-notify__field-wrapper">
-        <div class="field">
-          <input
-            type="text"
-            name="name"
-            class="field__input"
-            placeholder="{{ 'products.product.restock_notify.name_placeholder' | t }}"
-            aria-label="{{ 'products.product.restock_notify.name_placeholder' | t }}"
-            autocomplete="name"
-            required
-          >
-          <label class="field__label">{{ 'products.product.restock_notify.name_placeholder' | t }}</label>
-        </div>
-        <div class="field">
-          <input
-            type="tel"
-            name="phone"
-            class="field__input"
-            placeholder="{{ 'products.product.restock_notify.phone_placeholder' | t }}"
-            aria-label="{{ 'products.product.restock_notify.phone_placeholder' | t }}"
-            autocomplete="tel"
-            required
-          >
-          <label class="field__label">{{ 'products.product.restock_notify.phone_placeholder' | t }}</label>
-        </div>
-      </div>
-
-      <div class="restock-notify__field-wrapper">
-        <div class="field">
-          <input
-            type="email"
-            name="email"
-            class="field__input"
-            placeholder="{{ 'products.product.restock_notify.placeholder' | t }}"
-            aria-label="{{ 'products.product.restock_notify.placeholder' | t }}"
-            autocomplete="email"
-            required
-          >
-          <label class="field__label">{{ 'products.product.restock_notify.placeholder' | t }}</label>
-        </div>
-        <button type="submit" class="button button--secondary restock-notify__button">
-          {{ 'products.product.restock_notify.button' | t }}
-        </button>
-      </div>
-
       <input type="text" name="company" class="restock-notify__honeypot" tabindex="-1" autocomplete="off" aria-hidden="true">
-
-      <label class="restock-notify__consent">
-        <input type="checkbox" name="consent" required>
-        <span>{{ 'products.product.restock_notify.consent_html' | t }}</span>
-      </label>
-
-      <p class="restock-notify__status" data-restock-status role="status" aria-live="polite" hidden></p>
+      {%- render 'restock-fields', uid: product.id, native: false, name: customer.name, phone: customer.phone, email: customer.email -%}
     </form>
+    <p class="restock-notify__status" data-restock-status role="status" aria-live="polite" hidden></p>
   </restock-notify>
 {%- else -%}
   {%- comment -%}
@@ -80,74 +30,33 @@
     al cliente cuando vuelva el stock queda a cargo del equipo de la librería.
   {%- endcomment -%}
   <div class="restock-notify">
-    <p class="restock-notify__heading">{{ 'products.product.restock_notify.heading' | t }}</p>
-    <p class="restock-notify__text">{{ 'products.product.restock_notify.text' | t }}</p>
+    <h2 class="restock-notify__heading">{{ 'products.product.restock_notify.heading' | t }}</h2>
 
     {%- form 'contact', id: restock_form_id, class: 'restock-notify__form' -%}
       {%- if form.posted_successfully? -%}
-        <p class="restock-notify__status" role="status">
-          {{ 'products.product.restock_notify.success' | t }}
+        <p class="restock-notify__status restock-notify__status--done" role="status">
+          <span class="svg-wrapper" aria-hidden="true">{{ 'icon-checkmark.svg' | inline_asset_content }}</span>
+          <span>{{ 'products.product.restock_notify.success' | t }}</span>
         </p>
       {%- else -%}
+        <p class="restock-notify__text">{{ 'products.product.restock_notify.text' | t }}</p>
         {%- if form.errors -%}
-          <p class="restock-notify__status" data-error role="alert">
+          <div class="restock-notify__status" data-error role="alert">
             {{ form.errors | default_errors }}
-          </p>
+          </div>
         {%- endif -%}
 
         <input type="hidden" name="contact[Origen]" value="Avísame cuando llegue">
         <input type="hidden" name="contact[Producto]" value="{{ product.title | escape }}">
+        <input type="hidden" name="contact[ISBN]" value="{{ product.selected_or_first_available_variant.barcode | escape }}">
         <input type="hidden" name="contact[body]" value="Aviso de reposición solicitado para: {{ product.title | escape }} ({{ shop.secure_url }}{{ product.url }})">
 
-        <div class="restock-notify__field-wrapper">
-          <div class="field">
-            <input
-              type="text"
-              name="contact[name]"
-              class="field__input"
-              placeholder="{{ 'products.product.restock_notify.name_placeholder' | t }}"
-              aria-label="{{ 'products.product.restock_notify.name_placeholder' | t }}"
-              autocomplete="name"
-              required
-            >
-            <label class="field__label">{{ 'products.product.restock_notify.name_placeholder' | t }}</label>
-          </div>
-          <div class="field">
-            <input
-              type="tel"
-              name="contact[phone]"
-              class="field__input"
-              placeholder="{{ 'products.product.restock_notify.phone_placeholder' | t }}"
-              aria-label="{{ 'products.product.restock_notify.phone_placeholder' | t }}"
-              autocomplete="tel"
-              required
-            >
-            <label class="field__label">{{ 'products.product.restock_notify.phone_placeholder' | t }}</label>
-          </div>
-        </div>
-
-        <div class="restock-notify__field-wrapper">
-          <div class="field">
-            <input
-              type="email"
-              name="contact[email]"
-              class="field__input"
-              placeholder="{{ 'products.product.restock_notify.placeholder' | t }}"
-              aria-label="{{ 'products.product.restock_notify.placeholder' | t }}"
-              autocomplete="email"
-              required
-            >
-            <label class="field__label">{{ 'products.product.restock_notify.placeholder' | t }}</label>
-          </div>
-          <button type="submit" class="button button--secondary restock-notify__button">
-            {{ 'products.product.restock_notify.button' | t }}
-          </button>
-        </div>
-
-        <label class="restock-notify__consent">
-          <input type="checkbox" required>
-          <span>{{ 'products.product.restock_notify.consent_html' | t }}</span>
-        </label>
+        {%- liquid
+          assign restock_name = form.name | default: customer.name
+          assign restock_phone = form.phone | default: customer.phone
+          assign restock_email = form.email | default: customer.email
+          render 'restock-fields', uid: product.id, native: true, name: restock_name, phone: restock_phone, email: restock_email
+        -%}
       {%- endif -%}
     {%- endform -%}
   </div>
