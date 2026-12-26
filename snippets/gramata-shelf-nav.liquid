@@ -1,0 +1,37 @@
+{%- comment -%}
+  Estantes hermanos: las categorías del menú que contienen la colección actual.
+  Accepts:
+  - collection: {Object} Collection Liquid object (required)
+{%- endcomment -%}
+{%- liquid
+  assign shelves = nil
+  for link in linklists['main-menu'].links
+    if link.links.size > 0 and shelves == nil
+      for child in link.links
+        if child.object.id == collection.id and child.type == 'collection_link'
+          assign shelves = link.links
+        endif
+      endfor
+    endif
+  endfor
+-%}
+{%- if shelves -%}
+  <gramata-shelf-nav class="gc-nav">
+    <nav aria-label="Categorías">
+      <ul role="list">
+        {%- for shelf in shelves -%}
+          <li>
+            <a
+              href="{{ shelf.url }}"
+              {% if shelf.object.id == collection.id %}
+                aria-current="page"
+              {% endif %}
+            >
+              {{- shelf.title | escape -}}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+  </gramata-shelf-nav>
+{%- endif -%}

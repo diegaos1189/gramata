@@ -400,3 +400,194 @@ h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5 {
   max-width: 36rem;
   margin: 0;
 }
+
+/* ---------- Portadas completas en todas las cuadrículas ---------- */
+.product-card-wrapper .card.card--standard > .card__inner.ratio::before {
+  padding-bottom: 133.333%;
+}
+
+.product-card-wrapper .card.card--media > .card__inner .card__media .media.media > img {
+  padding: 8%;
+  object-fit: contain;
+}
+
+/* Los avisos van solo sobre la portada, no repetidos debajo. */
+.product-card-wrapper .card.card--standard:not(.card--horizontal) > .card__content > .card__badge.card__badge {
+  display: none;
+}
+
+/* Libros sin imagen: el título baja a su lugar habitual y la tapa es tipográfica. */
+.product-card-wrapper .card.card--standard.card--text:not(.card--horizontal) > .card__content .card__heading.card__heading {
+  display: block;
+}
+
+.product-card-wrapper .card.card--text > .card__inner > .card__content > .card__information {
+  visibility: hidden;
+}
+
+.gr-cover {
+  position: absolute;
+  inset: 8% 15%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 11% 9% 9% 15%;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: var(--cover);
+  background-image: linear-gradient(90deg, rgb(0 0 0 / 22%) 0 1.5%, rgb(255 255 255 / 10%) 5%, rgb(0 0 0 / 14%) 7.5%, transparent 10%);
+  box-shadow: 0 0.6rem 1.4rem rgb(42 15 20 / 20%);
+  color: #fbf3ea;
+  container-type: inline-size;
+}
+
+.gr-cover--0 {
+  --cover: #7b2e38;
+}
+
+.gr-cover--1 {
+  --cover: #2f4a45;
+}
+
+.gr-cover--2 {
+  --cover: #2f3d57;
+}
+
+.gr-cover--3 {
+  --cover: #8a5a34;
+}
+
+.gr-cover__title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 6;
+  font-family: var(--font-heading-family);
+  font-size: clamp(1.4rem, 15cqi, 3rem);
+  line-height: 1.12;
+  overflow-wrap: break-word;
+}
+
+.gr-cover__title--long {
+  font-size: clamp(1.2rem, 11.5cqi, 2.3rem);
+}
+
+.gr-cover__author,
+.gr-cover__publisher {
+  overflow: hidden;
+  font-size: clamp(0.9rem, 7cqi, 1.3rem);
+  line-height: 1.3;
+  opacity: 0.85;
+}
+
+.gr-cover__publisher {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gr-cover {
+    transform-origin: left center;
+    transition: transform 0.6s var(--gr-ease);
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .product-card-wrapper:hover .gr-cover {
+    transform: perspective(90rem) translateY(-0.6rem) rotateY(-14deg);
+  }
+}
+
+/* ---------- Página de colección: cuadrícula y filtros ---------- */
+#ProductGridContainer .product-grid {
+  --grid-mobile-horizontal-spacing: 1.2rem;
+  --grid-mobile-vertical-spacing: 3.2rem;
+  --grid-desktop-horizontal-spacing: clamp(1.6rem, 1.6vw, 2.4rem);
+  --grid-desktop-vertical-spacing: clamp(3.6rem, 4vw, 5.2rem);
+}
+
+#main-collection-filters .facets__summary,
+#main-collection-filters .facet-filters__sort,
+#main-collection-filters .facets__heading,
+#main-collection-filters .facet-filters__label,
+#main-collection-filters .product-count__text,
+#main-collection-filters .mobile-facets__open-label {
+  font-size: 1.5rem;
+  letter-spacing: 0;
+}
+
+#main-collection-filters .active-facets__button-inner {
+  border-radius: 4px;
+  background: #f6f2f1;
+}
+
+.gc-more {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 5.6rem;
+}
+
+.gc-more__count {
+  margin: 0 0 1.2rem;
+  font-size: 1.5rem;
+}
+
+.gc-more__bar {
+  width: 22rem;
+  height: 3px;
+  margin-bottom: 2.4rem;
+  border: 0;
+  appearance: none;
+  background: rgba(var(--color-foreground), 0.12);
+}
+
+.gc-more__bar::-webkit-progress-bar {
+  background: transparent;
+}
+
+.gc-more__bar::-webkit-progress-value {
+  background: var(--gr-burgundy);
+}
+
+.gc-more__bar::-moz-progress-bar {
+  background: var(--gr-burgundy);
+}
+
+.gc-more__button {
+  min-width: 24rem;
+}
+
+.gc-more__button.is-loading {
+  opacity: 0.7;
+}
+
+.gc-more .pagination-wrapper {
+  margin-top: 2.4rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .gc-arrive {
+    animation: gc-arrive 0.6s var(--gr-ease) backwards;
+    animation-delay: calc(var(--i) * 40ms);
+  }
+
+  @keyframes gc-arrive {
+    from {
+      opacity: 0;
+      transform: translateY(2.4rem);
+    }
+  }
+}
+
+.product-card-wrapper .card.card--text > .card__inner > .card__content {
+  z-index: 1;
+}
+
+.shopify-section:has(> .collection-hero) + .section {
+  margin-top: 0;
+}
+
+.breadcrumbs .breadcrumbs__separator {
+  margin-right: 0.6rem;
+}

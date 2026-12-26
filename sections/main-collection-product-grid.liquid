@@ -188,7 +188,15 @@
               </ul>
 
               {%- if paginate.pages > 1 -%}
-                {% render 'pagination', paginate: paginate, anchor: '' %}
+                <gramata-more class="gc-more" data-section="{{ section.id }}">
+                  {%- if paginate.next -%}
+                    {%- assign seen = paginate.current_offset | plus: collection.products.size -%}
+                    <p class="gc-more__count" role="status">Has visto {{ seen }} de {{ paginate.items }} libros</p>
+                    <progress class="gc-more__bar" max="{{ paginate.items }}" value="{{ seen }}" aria-hidden="true"></progress>
+                    <a class="button gc-more__button" href="{{ paginate.next.url }}">Ver más libros</a>
+                  {%- endif -%}
+                  {% render 'pagination', paginate: paginate, anchor: '' %}
+                </gramata-more>
               {%- endif -%}
             </div>
           {%- endif -%}
@@ -210,7 +218,7 @@
       "type": "range",
       "id": "products_per_page",
       "min": 8,
-      "max": 36,
+      "max": 48,
       "step": 4,
       "default": 16,
       "label": "t:sections.main-collection-product-grid.settings.products_per_page.label"
