@@ -57,40 +57,11 @@ h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5 {
     position: relative;
   }
 
-  /* El buscador comparte fila con el logo en vez de ocupar una propia. */
+  /* La franja del buscador siempre está a la vista: la lupa sobra. */
   .header-wrapper:has(.header__search-bar) .header--top-center > .header__search,
   .header-wrapper:has(.header__search-bar) .header--top-center > details-modal.header__search,
   .header-wrapper:has(.header__search-bar) .header__icons .header__search {
     visibility: hidden;
-  }
-
-  .header-wrapper:has(.header--top-center) .header__search-bar {
-    position: absolute;
-    top: 2.2rem;
-    left: 50%;
-    width: 100%;
-    max-width: var(--page-width);
-    padding: 0;
-    border: 0;
-    background: none;
-    transform: translateX(-50%);
-    pointer-events: none;
-  }
-
-  .header-wrapper:has(.header--top-center) .header__search-bar .page-width {
-    justify-content: flex-start;
-    padding-inline: 5rem;
-  }
-
-  .header-wrapper:has(.header--top-center) .search-bar__content {
-    width: 30rem;
-    max-width: 28vw;
-    margin: 0;
-    pointer-events: auto;
-  }
-
-  .header-wrapper:has(.header--top-center) .header__search-bar .predictive-search {
-    width: 48rem;
   }
 }
 
