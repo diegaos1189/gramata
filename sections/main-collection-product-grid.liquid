@@ -41,6 +41,9 @@
   data-collection-id="{{ collection.id }}"
 >
   <div class="section-{{ section.id }}-padding gradient color-{{ section.settings.color_scheme }}">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="collection-grid-heading page-width" id="catalogo">{{ section.settings.heading | escape }}</h2>
+    {%- endif -%}
     {%- paginate collection.products by section.settings.products_per_page -%}
       {% comment %} Sort is the first tabbable element when filter type is vertical {% endcomment %}
       {%- if section.settings.enable_sorting and section.settings.filter_type == 'vertical' -%}
@@ -214,6 +217,11 @@
   "name": "t:sections.main-collection-product-grid.name",
   "class": "section",
   "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Título sobre los libros"
+    },
     {
       "type": "range",
       "id": "products_per_page",

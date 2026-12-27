@@ -1,11 +1,28 @@
 {{ 'section-distribuidora.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'distribuidora.js' | asset_url }}" defer="defer"></script>
 
-<section class="dist dist-hero" id="DistHero-{{ section.id }}">
-  <div class="dist-hero__grain" aria-hidden="true"></div>
-  <div class="dist-hero__orb dist-hero__orb--1" aria-hidden="true"></div>
-  <div class="dist-hero__orb dist-hero__orb--2" aria-hidden="true"></div>
+{%- comment -%} Tres portadas con imagen, de editoriales distintas. {%- endcomment -%}
+{%- capture covers -%}
+  {%- assign cover_count = 0 -%}
+  {%- assign used_vendors = '|' -%}
+  {%- for product in section.settings.collection.products -%}
+    {%- liquid
+      assign cover = product.featured_image
+      assign vendor_key = product.vendor | handleize | prepend: '|' | append: '|'
+      if cover == blank or cover.width < 200 or cover.aspect_ratio > 0.85 or used_vendors contains vendor_key
+        continue
+      endif
+      assign cover_count = cover_count | plus: 1
+      assign used_vendors = used_vendors | append: vendor_key
+    -%}
+    <div class="dist-hero__book" style="aspect-ratio: {{ cover.aspect_ratio }};">
+      {{ cover | image_url: width: 600 | image_tag: widths: '240, 360, 480, 600', sizes: '(min-width: 990px) 250px, 40vw', loading: 'eager', alt: '' }}
+    </div>
+    {%- if cover_count == 3 -%}{%- break -%}{%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
 
+<section class="dist dist-hero" id="DistHero-{{ section.id }}">
   <div class="dist__container">
     <div class="dist-hero__grid">
       <div class="dist-hero__copy">
@@ -31,26 +48,11 @@
         </div>
       </div>
 
-      <div class="dist-hero__visual dist-reveal" style="--i: 2" aria-hidden="true">
-        <div class="dist-hero__stack">
-          {%- assign shown = 0 -%}
-          {%- if section.settings.collection != blank -%}
-            {%- for product in section.settings.collection.products limit: 3 -%}
-              <div class="dist-hero__book">
-                {%- if product.featured_media -%}
-                  {{ product.featured_media | image_url: width: 500 | image_tag: loading: 'eager', alt: '' }}
-                {%- endif -%}
-              </div>
-              {%- assign shown = shown | plus: 1 -%}
-            {%- endfor -%}
-          {%- endif -%}
-          {%- if shown == 0 -%}
-            <div class="dist-hero__book"></div>
-            <div class="dist-hero__book"></div>
-            <div class="dist-hero__book"></div>
-          {%- endif -%}
+      {%- if cover_count == 3 -%}
+        <div class="dist-hero__visual dist-reveal" style="--i: 2" aria-hidden="true">
+          <div class="dist-hero__stack">{{ covers }}</div>
         </div>
-      </div>
+      {%- endif -%}
     </div>
 
     {%- if section.blocks.size > 0 -%}
@@ -87,7 +89,7 @@
     { "type": "text", "id": "button2_label", "label": "Botón secundario", "default": "Ver catálogo" },
     { "type": "url", "id": "button2_link", "label": "Link botón secundario" },
     { "type": "header", "content": "Libros en 3D" },
-    { "type": "collection", "id": "collection", "label": "Colección para las portadas", "info": "Usa las primeras 3 portadas" }
+    { "type": "collection", "id": "collection", "label": "Colección para las portadas", "info": "Usa 3 portadas de editoriales distintas" }
   ],
   "blocks": [
     {
