@@ -83,7 +83,7 @@
     const target =
       link.getAttribute('href') === '#DistCta'
         ? document.getElementById('DistCta')
-        : document.querySelector('.featured-collection--premium, .collection');
+        : document.querySelector('#catalogo, .featured-collection--premium, .collection');
     if (!target) return;
     e.preventDefault();
     target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });

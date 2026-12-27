@@ -584,3 +584,10 @@ h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5 {
 .breadcrumbs .breadcrumbs__separator {
   margin-right: 0.6rem;
 }
+
+.collection-grid-heading {
+  margin-top: 0;
+  margin-bottom: 1.6rem;
+  font-size: clamp(2.8rem, 3vw, 4rem);
+  scroll-margin-top: 20rem;
+}

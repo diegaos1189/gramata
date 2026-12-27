@@ -7,50 +7,54 @@
 
 <section
   class="dist dist-brands{% unless section.settings.logos_grayscale %} dist-brands--color{% endunless %}"
-  style="--brands-label-size: {{ section.settings.label_size }}px; --brands-item-size: {{ section.settings.item_size }}px; --brands-logo-height: {{ section.settings.logo_height }}px; --brands-bg: {{ section.settings.background_color }};"
+  style="--brands-label-size: {{ section.settings.label_size }}px; --brands-logo-height: {{ section.settings.logo_height }}px; --brands-bg: {{ section.settings.background_color }};"
   {% if section.settings.filter_mode %}data-brand-filter{% endif %}
 >
   {%- if section.settings.label != blank -%}
-    <p class="dist-brands__label">{{ section.settings.label }}</p>
+    <h2 class="dist-brands__label">{{ section.settings.label }}</h2>
   {%- endif -%}
 
   {%- if section.blocks.size > 0 -%}
-    <div class="dist-brands__viewport">
-      <div class="dist-brands__track" style="--speed: {{ section.settings.speed }}s">
-        {%- for i in (1..2) -%}
-          {%- for block in section.blocks -%}
-            {%- liquid
-              assign brand_url = block.settings.link
-              if block.settings.collection != blank
-                assign brand_url = block.settings.collection.url
-              endif
-            -%}
+    <div class="dist__container">
+      <ul class="dist-brands__grid" role="list">
+        {%- for block in section.blocks -%}
+          {%- liquid
+            assign brand_url = block.settings.link
+            assign is_filter = false
+            if block.settings.collection != blank and block.settings.collection.products_count > 0
+              assign brand_url = block.settings.collection.url
+              assign is_filter = true
+            elsif block.settings.vendor != blank
+              assign brand_url = block.settings.vendor | url_for_vendor
+              assign is_filter = true
+            endif
+          -%}
+          <li {{ block.shopify_attributes }}>
             {%- if brand_url != blank -%}
               <a
                 href="{{ brand_url }}"
                 class="dist-brands__item dist-brands__item--link"
-                {% if block.settings.collection != blank %}
+                {% if is_filter %}
                   data-brand-key="{{ block.id }}"
                   data-brand-name="{{ block.settings.name | escape }}"
                 {% endif %}
-                {% if i == 1 %}{{ block.shopify_attributes }}{% else %}aria-hidden="true" tabindex="-1"{% endif %}
               >
             {%- else -%}
-              <div class="dist-brands__item" {% if i == 1 %}{{ block.shopify_attributes }}{% else %}aria-hidden="true"{% endif %}>
+              <div class="dist-brands__item">
             {%- endif -%}
-              {%- if block.settings.logo != blank -%}
-                {{ block.settings.logo | image_url: height: 400 | image_tag: loading: 'lazy', alt: block.settings.name }}
-              {%- else -%}
-                {{ block.settings.name }}
-              {%- endif -%}
+            {%- if block.settings.logo != blank -%}
+              {{ block.settings.logo | image_url: height: 400 | image_tag: loading: 'lazy', alt: block.settings.name }}
+            {%- else -%}
+              {{ block.settings.name }}
+            {%- endif -%}
             {%- if brand_url != blank -%}
               </a>
             {%- else -%}
               </div>
             {%- endif -%}
-          {%- endfor -%}
+          </li>
         {%- endfor -%}
-      </div>
+      </ul>
     </div>
 
     {%- if section.settings.filter_mode and section.settings.hint != blank -%}
@@ -86,13 +90,11 @@
   "settings": [
     { "type": "text", "id": "label", "label": "Texto superior", "default": "Editoriales que distribuimos" },
     { "type": "checkbox", "id": "filter_mode", "label": "Usar logos como filtro", "info": "Al hacer clic en una editorial con colección, sus libros se muestran debajo sin salir de la página.", "default": true },
-    { "type": "text", "id": "hint", "label": "Mensaje de ayuda bajo los logos", "default": "Toca una editorial para ver sus libros · pasa el cursor para detener la barra" },
+    { "type": "text", "id": "hint", "label": "Mensaje de ayuda bajo los logos", "default": "Toca una editorial para ver sus libros" },
     { "type": "range", "id": "label_size", "label": "Tamaño del texto superior", "min": 10, "max": 40, "step": 1, "unit": "px", "default": 12 },
-    { "type": "range", "id": "item_size", "label": "Tamaño de las editoriales", "min": 16, "max": 72, "step": 2, "unit": "px", "default": 26 },
     { "type": "range", "id": "logo_height", "label": "Altura de los logos", "min": 24, "max": 200, "step": 4, "unit": "px", "default": 96 },
     { "type": "checkbox", "id": "logos_grayscale", "label": "Logos en escala de grises (a color al pasar el mouse)", "default": false },
-    { "type": "color", "id": "background_color", "label": "Color de fondo", "default": "#ffffff" },
-    { "type": "range", "id": "speed", "label": "Velocidad (segundos por vuelta)", "min": 15, "max": 90, "step": 5, "unit": "s", "default": 40 }
+    { "type": "color", "id": "background_color", "label": "Color de fondo", "default": "#ffffff" }
   ],
   "blocks": [
     {
@@ -102,6 +104,7 @@
         { "type": "text", "id": "name", "label": "Nombre", "default": "Editorial" },
         { "type": "image_picker", "id": "logo", "label": "Logo (opcional)", "info": "Si no hay logo se muestra el nombre" },
         { "type": "collection", "id": "collection", "label": "Colección de la editorial", "info": "Al hacer clic en la editorial, lleva a esta colección" },
+        { "type": "text", "id": "vendor", "label": "Proveedor", "info": "Se usa si la colección está vacía. Escríbelo igual que en el campo Proveedor de los productos." },
         { "type": "url", "id": "link", "label": "Link alternativo (opcional)", "info": "Se usa solo si no eliges colección" }
       ]
     }
