@@ -5,6 +5,7 @@
   - product: {Object} Product Liquid object (required)
 {%- endcomment -%}
 {%- assign cover_tone = product.title.size | modulo: 4 -%}
+<span class="gr-pages" aria-hidden="true"></span>
 <div class="gr-cover gr-cover--{{ cover_tone }}" aria-hidden="true">
   <span class="gr-cover__author">{{ product.metafields.custom.autor_nombre.value | escape }}</span>
   <span class="gr-cover__title{% if product.title.size > 38 %} gr-cover__title--long{% endif %}">{{ product.title | escape }}</span>

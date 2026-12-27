@@ -144,10 +144,6 @@ h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5 {
   box-shadow: none;
 }
 
-.product-card-wrapper .card.card--media .card__media .media > img {
-  filter: drop-shadow(0 0.6rem 0.9rem rgb(42 15 20 / 20%));
-}
-
 .product-card-wrapper .card--text .card__inner .card__heading {
   font-family: var(--font-heading-family);
   font-size: 2.2rem;
@@ -204,17 +200,6 @@ h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5 {
 @media (prefers-reduced-motion: no-preference) {
   .product-card-wrapper .quick-add__submit.button {
     transition: background-color 0.25s ease, color 0.25s ease;
-  }
-
-  .product-card-wrapper .card__media .media.media > img {
-    transform-origin: left center;
-    transition: transform 0.6s var(--gr-ease), opacity 0.4s ease;
-  }
-}
-
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .product-card-wrapper:hover .card .card__media .media.media > img {
-    transform: perspective(90rem) translateY(-0.6rem) rotateY(-14deg);
   }
 }
 
@@ -376,9 +361,20 @@ h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5 {
   padding-bottom: 133.333%;
 }
 
+/* La portada ocupa su tamaño real, para que el giro parta del lomo y las hojas calcen detrás. */
+.product-card-wrapper .card.card--media > .card__inner .card__media .media.media > :is(img, .gr-pages) {
+  inset: 0;
+  width: min(84%, var(--book-ratio, 0.67) * 112%);
+  height: auto;
+  margin: auto;
+  aspect-ratio: var(--book-ratio, 0.67);
+}
+
 .product-card-wrapper .card.card--media > .card__inner .card__media .media.media > img {
-  padding: 8%;
-  object-fit: contain;
+  padding: 0;
+  border-radius: 0 2px 2px 0;
+  filter: none;
+  box-shadow: 0 0.6rem 1.4rem rgb(42 15 20 / 20%);
 }
 
 /* Los avisos van solo sobre la portada, no repetidos debajo. */
@@ -455,16 +451,43 @@ h1, h2, h3, h4, h5, .h0, .h1, .h2, .h3, .h4, .h5 {
   white-space: nowrap;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .gr-cover {
-    transform-origin: left center;
-    transition: transform 0.6s var(--gr-ease);
-  }
+/* ---------- El libro se abre al señalarlo ---------- */
+.gr-pages {
+  position: absolute;
+  inset: 8% 15%;
+  border-radius: 0 3px 3px 0;
+  background:
+    linear-gradient(90deg, rgb(42 15 20 / 30%), transparent 96%),
+    repeating-linear-gradient(270deg, #fffdf6 0 2px, #ddd3c0 2px 3px);
+  box-shadow: 0 0.6rem 1.4rem rgb(42 15 20 / 22%);
+  opacity: 0;
+  scale: 1 0.97;
 }
 
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .product-card-wrapper:hover .gr-cover {
-    transform: perspective(90rem) translateY(-0.6rem) rotateY(-14deg);
+  .product-card-wrapper .card .card__inner :is(.gr-cover, .media.media > img) {
+    transform: perspective(90rem) rotateY(0deg);
+    transform-origin: left center;
+    transition: transform 0.7s var(--gr-ease);
+  }
+
+  .gr-pages {
+    transition: opacity 0.1s linear 0.45s;
+  }
+
+  .product-card-wrapper:is(:hover, :has(a:focus-visible)) .card .card__inner :is(.gr-cover, .media.media > img) {
+    opacity: 1;
+    transform: perspective(90rem) rotateY(-38deg);
+  }
+
+  .product-card-wrapper:is(:hover, :has(a:focus-visible)) .gr-pages {
+    opacity: 1;
+    transition-delay: 0s;
+  }
+
+  /* La segunda foto taparía el libro abierto. */
+  .product-card-wrapper .gr-pages ~ img + img {
+    display: none;
   }
 }
 

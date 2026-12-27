@@ -80,7 +80,11 @@
             <div class="card__media{% if image_shape and image_shape != 'default' %} shape--{{ image_shape }} color-{{ settings.card_color_scheme }} gradient{% endif %}">
               {% render 'wishlist-button', product: card_product %}
               {% render 'genre-badge', product: card_product %}
-              <div class="media media--transparent media--hover-effect">
+              <div
+                class="media media--transparent media--hover-effect"
+                style="--book-ratio: {{ card_cover.preview_image.aspect_ratio | default: 0.67 }};"
+              >
+                <span class="gr-pages" aria-hidden="true"></span>
                 {% comment %}theme-check-disable ImgLazyLoading{% endcomment %}
                 <img
                   srcset="
