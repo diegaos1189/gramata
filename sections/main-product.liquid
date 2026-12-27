@@ -15,6 +15,7 @@
   {{ 'component-slider.css' | asset_url | stylesheet_tag }}
   {{ 'component-rating.css' | asset_url | stylesheet_tag }}
   {{ 'component-deferred-media.css' | asset_url | stylesheet_tag }}
+  {{ 'gramata-libro.css' | asset_url | stylesheet_tag }}
 
   {% unless product.has_only_default_variant %}
     {{ 'component-product-variant-picker.css' | asset_url | stylesheet_tag }}
@@ -72,14 +73,26 @@
     >
   {%- endif -%}
 
+  {%- liquid
+    # Una miniatura diminuta es un aviso de "sin imagen", no una portada.
+    assign has_cover = true
+    if product.featured_media == nil or product.featured_media.preview_image.width < 100
+      assign has_cover = false
+    endif
+  -%}
+  {%- capture book_author -%}{%- render 'libro-autor', product: product -%}{%- endcapture -%}
   {% assign variant_images = product.images | where: 'attached_to_variant?', true | map: 'src' %}
   <product-component view-event-payload="{{ product | standard_event_data: 'view', context: 'page' | escape }}">
   {{ 'component-breadcrumbs.css' | asset_url | stylesheet_tag }}
   <div class="page-width">
     {%- render 'breadcrumbs', product: product -%}
-      <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col {% if product.media.size > 0 %}grid--2-col-tablet{% else %}product--no-media{% endif %}">
+      <div class="product product--{{ section.settings.media_size }} product--{{ section.settings.media_position }} product--{{ section.settings.gallery_layout }} product--mobile-{{ section.settings.mobile_thumbnails }} grid grid--1-col grid--2-col-tablet">
         <div class="grid__item product__media-wrapper">
-          {% render 'product-media-gallery', variant_images: variant_images %}
+          {%- if has_cover -%}
+            {% render 'product-media-gallery', variant_images: variant_images %}
+          {%- else -%}
+            <div class="libro-tapa">{%- render 'gramata-cover', product: product, author: book_author -%}</div>
+          {%- endif -%}
         </div>
         <div class="product__info-wrapper grid__item{% if settings.page_width > 1400 and section.settings.media_size == "small" %} product__info-wrapper--extra-padding{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--slide-in{% endif %}">
           <section
@@ -115,6 +128,13 @@
                     </a>
                     {% render 'wishlist-button', product: product %}
                   </div>
+                  {%- if book_author != blank -%}
+                    <p class="libro-autor">
+                      <a href="{{ routes.search_url }}?type=product&q={{ book_author | url_encode }}">
+                        {{- book_author | escape -}}
+                      </a>
+                    </p>
+                  {%- endif -%}
                 {%- when 'price' -%}
                   <div id="price-{{ section.id }}" role="status" {{ block.shopify_attributes }}>
                     {%- render 'price',
@@ -129,7 +149,7 @@
                       <span>{{ 'products.product.volume_pricing.note' | t }}</span>
                     </div>
                   {%- endif -%}
-                  {%- if cart.taxes_included or cart.duties_included or shop.shipping_policy.body != blank -%}
+                  {%- if cart.taxes_included or cart.duties_included -%}
                     <div class="product__tax caption rte">
                       {%- if cart.duties_included and cart.taxes_included -%}
                         {{ 'products.product.duties_and_taxes_included' | t }}
@@ -137,9 +157,6 @@
                         {{ 'products.product.taxes_included' | t }}
                       {%- elsif cart.duties_included -%}
                         {{ 'products.product.duties_included' | t }}
-                      {%- endif -%}
-                      {%- if shop.shipping_policy.body != blank -%}
-                        {{ 'products.product.shipping_policy_html' | t: link: shop.shipping_policy.url }}
                       {%- endif -%}
                     </div>
                   {%- endif -%}
@@ -208,11 +225,8 @@
                     {%- endif -%}
                   </p>
                 {%- when 'description' -%}
-                  {%- if product.description != blank -%}
-                    <div class="product__description rte quick-add-hidden" {{ block.shopify_attributes }}>
-                      {{ product.description }}
-                    </div>
-                  {%- endif -%}
+                  {%- comment -%} Se muestra a todo el ancho, debajo de la compra. {%- endcomment -%}
+                  {%- assign description_block = block -%}
                 {%- when 'sku' -%}
                   <p
                     class="product__sku{% if block.settings.text_style == 'uppercase' %} caption-with-letter-spacing{% elsif block.settings.text_style == 'subtitle' %} subtitle{% endif %}{% if product.selected_or_first_available_variant.sku.size == 0 %} visibility-hidden{% endif %}"
@@ -712,6 +726,10 @@
           </section>
         </div>
       </div>
+
+      {%- if description_block -%}
+        {% render 'libro-detalle', product: product, author: book_author, block: description_block %}
+      {%- endif -%}
 
       {% render 'product-media-modal', variant_images: variant_images %}
 

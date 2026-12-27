@@ -1,0 +1,302 @@
+/* Página del libro. Lo que va bajo ".shopify-section > product-info" no afecta la vista rápida. */
+
+/* ---------- Tapa tipográfica para libros sin imagen ---------- */
+.libro-tapa {
+  position: relative;
+  width: min(32rem, 100%);
+  margin: 0 auto;
+  aspect-ratio: 2 / 3;
+}
+
+.libro-tapa > :is(.gr-cover, .gr-pages) {
+  inset: 0;
+}
+
+.libro-tapa .gr-cover__title {
+  font-size: clamp(2rem, 12cqi, 3.8rem);
+}
+
+.libro-tapa .gr-cover__title--long {
+  font-size: clamp(1.8rem, 9cqi, 2.8rem);
+}
+
+.libro-tapa :is(.gr-cover__author, .gr-cover__publisher) {
+  font-size: 1.4rem;
+}
+
+/* ---------- Portada sobre papel ---------- */
+.shopify-section > product-info .product__media-wrapper {
+  padding: clamp(2.8rem, 4.5vw, 6rem) clamp(2rem, 4vw, 5.6rem);
+  border-radius: 0.4rem;
+  background: #f6f2f1;
+}
+
+/* La portada no se amplía mucho más que su tamaño real, para que no se vea borrosa. */
+.shopify-section > product-info .product-media-container.media-type-image {
+  width: min(38rem, 100%, var(--media-width, 38rem) * 1.15);
+  margin: 0 auto;
+  border: 0;
+  background: none;
+}
+
+.shopify-section > product-info .media-type-image .product__media {
+  padding-top: var(--ratio-percent);
+}
+
+.js .shopify-section > product-info .media-type-image .product__media {
+  overflow: visible !important;
+}
+
+.shopify-section > product-info .media-type-image .product__media > img {
+  border-radius: 0 0.3rem 0.3rem 0;
+  box-shadow: 0 1.6rem 3.4rem rgb(42 15 20 / 26%);
+}
+
+.shopify-section > product-info .media-type-image .product__media::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 0 0.3rem 0.3rem 0;
+  background:
+    linear-gradient(90deg, rgb(42 15 20 / 30%), transparent 96%),
+    repeating-linear-gradient(270deg, #fffdf6 0 2px, #ddd3c0 2px 3px);
+  box-shadow: 0 1.6rem 3.4rem rgb(42 15 20 / 22%);
+  opacity: 0;
+  scale: 1 0.98;
+}
+
+.shopify-section > product-info .product__media-icon {
+  z-index: 2;
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .shopify-section > product-info .media-type-image .product__media > img,
+  .shopify-section > product-info .libro-tapa > .gr-cover {
+    transform: perspective(160rem) rotateY(0deg);
+    transform-origin: left center;
+    transition: transform 0.8s var(--gr-ease);
+  }
+
+  .shopify-section > product-info .media-type-image .product__media::before {
+    transition: opacity 0.1s linear 0.5s;
+  }
+
+  .shopify-section > product-info .product__media-item:hover .product__media > img,
+  .shopify-section > product-info .libro-tapa:hover > .gr-cover {
+    transform: perspective(160rem) rotateY(-32deg);
+  }
+
+  .shopify-section > product-info .product__media-item:hover .product__media::before,
+  .shopify-section > product-info .libro-tapa:hover > .gr-pages {
+    opacity: 1;
+    transition-delay: 0s;
+  }
+}
+
+/* ---------- Datos y compra ---------- */
+.libro-autor {
+  margin: 0;
+  font-size: 1.8rem;
+  line-height: 1.4;
+}
+
+.libro-autor a {
+  color: var(--gr-burgundy, #973a43);
+  text-decoration: none;
+}
+
+.libro-autor a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3rem;
+}
+
+.shopify-section > product-info .product__title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1.2rem;
+  margin: 0.8rem 0 0.4rem;
+}
+
+.shopify-section > product-info .product__text.caption-with-letter-spacing + .product__title {
+  margin-top: 0.8rem;
+}
+
+.shopify-section > product-info .product__title > h1 {
+  font-size: clamp(3rem, 3.2vw, 4.4rem);
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+.shopify-section > product-info .product__title > a {
+  display: none;
+}
+
+.shopify-section > product-info .product__title .wishlist-button {
+  flex: none;
+  margin: 0;
+}
+
+.shopify-section > product-info .product__info-container .price--large {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-top: 2rem;
+  font-size: 2.6rem;
+}
+
+.shopify-section > product-info .product__info-container .price--large > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.shopify-section > product-info .product__info-container .price--large .price-item--last,
+.shopify-section > product-info .product__info-container .price--large .price__regular .price-item {
+  font-weight: 600;
+}
+
+.shopify-section > product-info .product-form__quantity {
+  margin: 2.4rem 0 0;
+}
+
+.shopify-section > product-info .product__inventory {
+  margin: 1.4rem 0 2rem;
+}
+
+.shopify-section > product-info .product__info-container .product-form,
+.shopify-section > product-info .product-form__buttons {
+  max-width: none;
+}
+
+.shopify-section > product-info .product-form__submit {
+  --color-button: 151, 58, 67;
+  --color-button-text: 255, 255, 255;
+  min-height: 5.2rem;
+  color: #fff;
+  background: var(--gr-burgundy, #973a43);
+}
+
+.shopify-section > product-info .shopify-payment-button__button--unbranded {
+  --color-button: 255, 255, 255;
+  --color-button-text: 151, 58, 67;
+  border: 0.1rem solid var(--gr-burgundy, #973a43);
+  color: var(--gr-burgundy, #973a43);
+  background: #fff;
+}
+
+/* ---------- Reseña y ficha técnica ---------- */
+.libro-detalle {
+  display: grid;
+  gap: 4rem;
+  margin-top: clamp(4rem, 5vw, 7.2rem);
+}
+
+.libro-detalle h2 {
+  margin: 0 0 1.6rem;
+  font-size: clamp(2.4rem, 2.2vw, 3rem);
+}
+
+.libro-detalle__resena {
+  max-width: 72rem;
+}
+
+.libro-detalle__resena .rte {
+  font-size: 1.7rem;
+  line-height: 1.75;
+}
+
+.libro-detalle__resena .rte h3 {
+  font-size: 2rem;
+}
+
+.libro-detalle__resena .rte p:empty {
+  display: none;
+}
+
+.libro-detalle__ficha dl {
+  margin: 0;
+  border-top: 0.1rem solid rgba(var(--color-foreground), 0.14);
+}
+
+.libro-detalle__ficha dl > div {
+  display: grid;
+  grid-template-columns: 11rem minmax(0, 1fr);
+  gap: 1.6rem;
+  padding: 1.3rem 0;
+  border-bottom: 0.1rem solid rgba(var(--color-foreground), 0.14);
+  font-size: 1.5rem;
+  line-height: 1.45;
+}
+
+.libro-detalle__ficha dt {
+  color: rgba(var(--color-foreground), 0.7);
+}
+
+.libro-detalle__ficha dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: rgb(var(--color-foreground));
+}
+
+@media screen and (max-width: 749px) {
+  .shopify-section > product-info .product__media-wrapper {
+    margin-bottom: 2.4rem;
+    padding: 0 0 0.4rem;
+  }
+
+  /* El carrusel recorta: el aire va adentro para no cortar la sombra. */
+  .shopify-section > product-info .product__media-list {
+    padding: 2.8rem 0 4.4rem;
+  }
+
+  .shopify-section > product-info .product__media-wrapper:has(.libro-tapa) {
+    padding: 2.8rem 0 4rem;
+  }
+
+  .shopify-section > product-info .product-media-container.media-type-image,
+  .libro-tapa {
+    max-width: 24rem;
+  }
+
+  .shopify-section > product-info .product__media-list {
+    margin-bottom: 0;
+  }
+}
+
+@media screen and (min-width: 750px) {
+  .shopify-section > product-info .product__info-wrapper {
+    padding: 1rem 0 1rem clamp(3rem, 5vw, 7.2rem);
+  }
+
+  /* Sin reseña, la ficha ocupa dos columnas en lugar de dejar media página vacía. */
+  .libro-detalle--sin-resena dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 6rem;
+  }
+}
+
+@media screen and (min-width: 990px) {
+  .shopify-section > product-info .product--large .product__media-wrapper,
+  .shopify-section > product-info .product--large .product__info-wrapper {
+    width: 50%;
+    max-width: 50%;
+  }
+
+  .shopify-section > product-info .product--large.product .product__info-wrapper.grid__item {
+    padding-left: clamp(4rem, 5vw, 7.2rem);
+  }
+
+  .libro-detalle:not(.libro-detalle--sin-resena) {
+    grid-template-columns: minmax(0, 1fr) minmax(30rem, 40rem);
+    justify-content: space-between;
+    gap: clamp(5rem, 8vw, 12rem);
+  }
+}
+
+/* En tableta la columna es angosta: un campo por fila. */
+@media screen and (min-width: 750px) and (max-width: 989px) {
+  .shopify-section > product-info .restock-notify__field--half {
+    grid-column: 1 / -1;
+  }
+}

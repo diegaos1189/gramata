@@ -1,0 +1,92 @@
+{%- comment -%}
+  Reseña y ficha técnica del libro, separadas a partir de la descripción del producto.
+  Si la descripción no trae el título "Ficha técnica", se muestra completa.
+  Accepts:
+  - product: {Object} Product Liquid object (required)
+  - author: {String} Author name
+  - block: {Object} Section block, for shopify_attributes (optional)
+{%- endcomment -%}
+{%- liquid
+  assign parts = product.description | split: '<h3>Ficha técnica</h3>'
+  assign review = parts[0]
+  assign sheet = parts[1]
+
+  if parts.size > 1
+    # Los h2 iniciales repiten el título y el autor.
+    if review contains '</h2>'
+      assign review = review | split: '</h2>' | last
+      if parts[0] contains '</h2>' and review == parts[0]
+        assign review = ''
+      endif
+    endif
+
+    assign sheet_parts = sheet | split: '<strong>Reseña'
+    if sheet_parts.size > 1
+      assign sheet = sheet_parts[0]
+      assign lead = sheet_parts[1] | split: '</strong>' | first | append: '</strong>'
+      assign written = sheet_parts[1] | remove_first: lead | strip
+      unless written contains '<p'
+        assign written = written | newline_to_br | replace: '<br />', '</p><p>' | prepend: '<p>' | append: '</p>'
+      endunless
+      assign review = review | append: written
+    endif
+  endif
+
+  assign review_text = review | strip_html | strip
+-%}
+{%- capture rows -%}
+  {%- if author != blank -%}
+    <div>
+      <dt>Autor</dt>
+      <dd>{{ author | escape }}</dd>
+    </div>
+  {%- endif -%}
+  {%- if sheet -%}
+    {%- assign fields = sheet | split: '<strong>' -%}
+    {%- for field in fields offset: 1 -%}
+      {%- liquid
+        assign pair = field | split: '</strong>'
+        assign label = pair[0] | strip_html | remove: ':' | strip
+        assign value = pair[1] | strip_html | strip
+        assign first_char = value | slice: 0
+        if first_char == ':'
+          assign value = value | remove_first: ':' | strip
+        endif
+        assign value_down = value | downcase
+        if value_down == 'nan' or label == 'Autor'
+          assign value = ''
+        endif
+        assign value_up = value | upcase
+        if label == 'Tema' and value == value_up
+          assign value = value_down | capitalize
+        endif
+      -%}
+      {%- if value != '' and label != '' -%}
+        <div>
+          <dt>{{ label }}</dt>
+          <dd>{{ value }}</dd>
+        </div>
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+{%- endcapture -%}
+
+{%- if review_text != '' or rows != blank -%}
+  <div
+    class="libro-detalle quick-add-hidden{% if review_text == '' %} libro-detalle--sin-resena{% endif %}"
+    {% if block %}{{ block.shopify_attributes }}{% endif %}
+  >
+    {%- if review_text != '' -%}
+      <section class="libro-detalle__resena">
+        <h2>Sobre el libro</h2>
+        <div class="rte">{{ review }}</div>
+      </section>
+    {%- endif -%}
+    {%- if rows != blank -%}
+      <section class="libro-detalle__ficha">
+        <h2>Ficha técnica</h2>
+        <dl>{{ rows }}</dl>
+      </section>
+    {%- endif -%}
+  </div>
+{%- endif -%}
