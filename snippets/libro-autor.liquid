@@ -1,0 +1,40 @@
+{%- comment -%}
+  Escribe el nombre del autor de un libro: del metacampo o, si está vacío, de la descripción.
+  Accepts:
+  - product: {Object} Product Liquid object (required)
+{%- endcomment -%}
+{%- liquid
+  assign author = product.metafields.custom.autor_nombre.value
+  if author == blank
+    assign author_part = product.description | split: '<strong>Autor'
+    if author_part.size > 1
+      assign author = author_part[1] | split: '</strong>'
+      assign author = author[1] | split: '</li>' | first | split: '<br' | first | strip_html
+    else
+      # Fichas antiguas: el primer h2 es el título y el segundo, el autor.
+      assign heading_parts = product.description | split: '</h2>'
+      if heading_parts.size > 2
+        assign author = heading_parts[1] | strip_html
+      endif
+    endif
+  endif
+  assign author = author | remove: 'Autor:' | remove_first: ':' | strip_newlines | strip
+  assign author_down = author | downcase
+  if author_down == 'nan'
+    assign author = ''
+  endif
+  assign author_up = author | upcase
+  if author != '' and author == author_up
+    assign words = author_down | split: ' '
+    assign author = ''
+    for word in words
+      assign piece = word
+      unless word == 'de' or word == 'del' or word == 'la' or word == 'y'
+        assign piece = word | capitalize
+      endunless
+      assign author = author | append: ' ' | append: piece
+    endfor
+    assign author = author | strip
+  endif
+  echo author
+-%}
